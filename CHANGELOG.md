@@ -12,3 +12,4 @@
 - This result satisfies the evidence trigger for future `TODO-110`; no Skill behavior or RC core file was changed during `TODO-001`.
 - Full raw trace, report, audit, blocked preflight attempt and SHA-256 manifest are stored in the ignored local artifact directory `tests/e2e/artifacts/RC1-20260809-claude-deepseek-rerun2/`.
 - Post-change verification: 25/25 automated tests passed and `skills-ref` returned `Valid skill`.
+- Completion record commit: `441c3b0` (`test: record Claude DeepSeek Umami E2E rerun`).

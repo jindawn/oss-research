@@ -1,0 +1,160 @@
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "SKILL.md"
+E2E = ROOT / "tests" / "e2e"
+
+
+def frontmatter(text: str) -> tuple[dict[str, str], str]:
+    if not text.startswith("---\n"):
+        raise AssertionError("SKILL.md must start with YAML frontmatter")
+    closing = text.find("\n---\n", 4)
+    if closing == -1:
+        raise AssertionError("SKILL.md frontmatter is not closed")
+    values: dict[str, str] = {}
+    for line in text[4:closing].splitlines():
+        key, separator, value = line.partition(":")
+        if not separator:
+            raise AssertionError(f"unsupported frontmatter line: {line}")
+        values[key.strip()] = value.strip()
+    return values, text[closing + 5 :]
+
+
+class SkillContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.skill_text = SKILL.read_text(encoding="utf-8")
+        cls.metadata, cls.body = frontmatter(cls.skill_text)
+
+    def test_portable_frontmatter(self) -> None:
+        self.assertEqual(set(self.metadata), {"name", "description"})
+        self.assertEqual(self.metadata["name"], "oss-research")
+        self.assertRegex(self.metadata["name"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+        self.assertLessEqual(len(self.metadata["name"]), 64)
+        self.assertGreater(len(self.metadata["description"]), 80)
+        self.assertLessEqual(len(self.metadata["description"]), 1024)
+        self.assertIn("local repository", self.metadata["description"].lower())
+        self.assertIn("do not use", self.metadata["description"].lower())
+
+    def test_skill_stays_within_progressive_disclosure_budget(self) -> None:
+        self.assertLess(len(self.skill_text.splitlines()), 500)
+        self.assertLess(len(self.skill_text.split()), 5_000)
+
+    def test_core_does_not_bind_vendor_tool_names(self) -> None:
+        forbidden = [
+            "claude websearch",
+            "codex web.run",
+            "gemini google_web_search",
+            "claude bash",
+            "mcp__",
+        ]
+        lowered = self.skill_text.lower()
+        for term in forbidden:
+            with self.subTest(term=term):
+                self.assertNotIn(term, lowered)
+
+    def test_all_skill_resource_links_exist_and_are_one_level_deep(self) -> None:
+        links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", self.body)
+        self.assertGreaterEqual(len(links), 8)
+        for target in links:
+            with self.subTest(target=target):
+                self.assertFalse(target.startswith(("http://", "https://")))
+                self.assertTrue((ROOT / target).is_file())
+                self.assertEqual(len(Path(target).parts), 2)
+
+    def test_expected_evidence_and_safety_rules_are_in_core(self) -> None:
+        for required in [
+            "FACT",
+            "PROJECT CLAIM",
+            "INFERENCE",
+            "UNKNOWN",
+            "untrusted research data",
+            "Never install dependencies",
+            "Build-it-yourself",
+            "research date",
+        ]:
+            with self.subTest(required=required):
+                self.assertIn(required.lower(), self.skill_text.lower())
+
+    def test_report_template_has_all_numbered_sections(self) -> None:
+        template = (ROOT / "assets" / "report-template.md").read_text(encoding="utf-8")
+        headings = [int(number) for number in re.findall(r"^## (\d+)\.", template, re.MULTILINE)]
+        self.assertEqual(headings, list(range(1, 19)))
+        self.assertIn("FACT / UNKNOWN", template)
+        self.assertIn("Current project", template)
+        self.assertIn("Status quo", template)
+
+    def test_python_helpers_parse(self) -> None:
+        for script in sorted((ROOT / "scripts").glob("*.py")):
+            with self.subTest(script=script.name):
+                compile(script.read_text(encoding="utf-8"), str(script), "exec")
+
+    def test_relative_markdown_links_resolve(self) -> None:
+        for markdown in ROOT.rglob("*.md"):
+            text = markdown.read_text(encoding="utf-8")
+            for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
+                if target.startswith(("http://", "https://", "#", "mailto:")):
+                    continue
+                clean_target = target.split("#", 1)[0]
+                with self.subTest(markdown=markdown.relative_to(ROOT), target=target):
+                    self.assertTrue((markdown.parent / clean_target).exists())
+
+    def test_readme_keeps_client_invocation_syntax_platform_specific(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Invocation syntax is client-specific", readme)
+        self.assertIn("does **not** standardize slash commands", readme)
+        self.assertIn("`/oss-research` is Claude Code-specific", readme)
+        self.assertIn("`$oss-research` and the `/skills` selector are Codex-specific", readme)
+        self.assertIn("not a portable explicit-call syntax", readme)
+        self.assertIn("no portable user slash command", readme)
+
+    def test_e2e_suite_uses_one_prompt_pattern_and_fixed_real_targets(self) -> None:
+        matrix = (E2E / "matrix.md").read_text(encoding="utf-8")
+        prompt_prefix = (
+            "Analyze this project for a 20-person engineering team considering "
+            "production adoption in 2026: "
+        )
+        self.assertEqual(matrix.count(prompt_prefix), 5)
+        for target in [
+            "https://github.com/umami-software/umami",
+            "https://github.com/peterldowns/localias",
+            "https://gitee.com/dromara/Jpom",
+            "https://github.com/atom/atom",
+        ]:
+            with self.subTest(target=target):
+                self.assertIn(target, matrix)
+        self.assertGreaterEqual(matrix.count("`NOT RUN`"), 24)
+
+    def test_e2e_scorecard_covers_release_dimensions(self) -> None:
+        scorecard = (E2E / "scorecard-template.md").read_text(encoding="utf-8")
+        required_dimensions = [
+            "Skill automatic trigger",
+            "Repository Intelligence",
+            "Problem Intelligence",
+            "Product Intelligence",
+            "Competitor discovery quality",
+            "Evidence Discipline",
+            "`FACT` / `PROJECT CLAIM` / `INFERENCE` / `UNKNOWN`",
+            "Comparison Matrix quality",
+            "Adoption Recommendation",
+            "Information freshness",
+            "Hallucination control",
+            "Token/context efficiency",
+            "Capability honesty and safety",
+            "Research-framework and output adherence",
+            "Cross-client structure consistency",
+        ]
+        for dimension in required_dimensions:
+            with self.subTest(dimension=dimension):
+                self.assertIn(dimension, scorecard)
+        self.assertIn("Maximum 56", scorecard)
+        self.assertIn("all 16 primary implicit-activation runs", scorecard)
+
+
+if __name__ == "__main__":
+    unittest.main()

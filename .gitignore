@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.coverage
+htmlcov/
+.pytest_cache/
+.venv/
+venv/
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+
+# Agent-client personal/project state must not enter the release candidate
+.agents/
+.claude/
+.codex/
+.gemini/
+.opencode/
+
+# Raw E2E traces and disposable workspaces stay outside version control
+*.log
+*.jsonl
+*.trace
+tests/e2e/artifacts/
+tests/e2e/tmp/
+tests/e2e/workspaces/

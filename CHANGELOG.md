@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.1.0-rc.3] - 2026-08-09
+
+### Documentation
+
+- Split installation instructions by macOS/Linux and Windows PowerShell.
+- Added Windows home-directory paths, project-local examples, and a shared-checkout Junction example.
+- Documented the native OpenCode Windows skill directory and platform-specific path conventions in both README files.
+
 ## [0.1.0-rc.2] - 2026-08-09
 
 ### Documentation
@@ -31,6 +39,7 @@
 - Post-change verification: 25/25 automated tests passed and `skills-ref` returned `Valid skill`.
 - Completion record commit: `441c3b0` (`test: record Claude DeepSeek Umami E2E rerun`).
 
-[Unreleased]: https://github.com/jindawn/oss-research/compare/v0.1.0-rc.2...HEAD
+[Unreleased]: https://github.com/jindawn/oss-research/compare/v0.1.0-rc.3...HEAD
+[0.1.0-rc.3]: https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.3
 [0.1.0-rc.2]: https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.2
 [0.1.0-rc.1]: https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.1

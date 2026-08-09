@@ -4,7 +4,7 @@
 
 面向开源项目研究的可移植 Agent Skill。它把仓库检查、问题分析、产品分析、竞品发现和采用建议组织成一份有证据的决策报告。
 
-> 当前公开版本：[`v0.1.0-rc.2`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.2)。这是可安装、可使用的 Release Candidate；在发布稳定版 `v0.1.0` 前，仍需完成剩余跨客户端验收。
+> 当前公开版本：[`v0.1.0-rc.3`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.3)。这是可安装、可使用的 Release Candidate；在发布稳定版 `v0.1.0` 前，仍需完成剩余跨客户端验收。
 
 ## 它解决什么问题
 
@@ -38,13 +38,36 @@
 | OpenCode | 支持 | `~/.agents/skills/oss-research/`、`.agents/skills/oss-research/` 或其原生 Skill 目录 |
 | 其他 Agent Skills 客户端 | 预期支持 | 使用客户端支持的发现目录 |
 
-上表的路径依据各客户端在 2026-08-09 的官方文档整理。客户端会独立演进；如果发现行为变化，请以客户端当前文档为准。
+上表的路径依据 2026-08-09 的 [Claude Code Skills 文档](https://code.claude.com/docs/en/skills)、[OpenAI Codex Skills 文档](https://developers.openai.com/codex/skills)、[Gemini CLI Agent Skills 文档](https://geminicli.com/docs/cli/using-agent-skills/) 和 [OpenCode Skills 文档](https://opencode.ai/docs/skills/) 整理。客户端会独立演进；如果发现行为变化，请以客户端当前文档为准。
 
 ## 安装
 
-下面的命令使用公开 GitHub 仓库。需要可重复安装时，在 `git clone` 后加上 `--branch v0.1.0-rc.2 --depth 1`，以固定当前 Release Candidate；省略它们则跟随默认分支。
+下面的命令使用公开 GitHub 仓库。需要可重复安装时，在 `git clone` 后加上 `--branch v0.1.0-rc.3 --depth 1`，以固定当前 Release Candidate；省略它们则跟随默认分支。
+
+### 按操作系统选择命令
+
+| 操作系统 | 示例 Shell | 个人目录 | 路径规则 |
+| --- | --- | --- | --- |
+| macOS / Linux | Bash 或 Zsh | `~` 或 `$HOME` | 使用下面的 POSIX 命令。 |
+| Windows | PowerShell | `$env:USERPROFILE` | 使用下面的 PowerShell 命令；不要把 `~/.agents` 或 `~/.claude` 当作 Windows 路径。 |
+
+所有系统都需要 Git。`.claude/skills/` 和 `.agents/skills/` 这类项目级路径相对于项目根目录，在各系统中写法相同。
+
+如果个人目录尚不存在，请先执行一次下面的准备命令，再执行各客户端的克隆命令：
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills ~/.config/opencode/skills
+```
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills", "$env:USERPROFILE\.config\opencode\skills" | Out-Null
+```
+
+项目级安装前，macOS/Linux 执行 `mkdir -p .claude/skills .agents/skills`；PowerShell 执行 `New-Item -ItemType Directory -Force ".claude\skills", ".agents\skills" | Out-Null`。
 
 ### Claude Code
+
+#### macOS / Linux（Bash 或 Zsh）
 
 个人安装：
 
@@ -58,9 +81,25 @@ git clone https://github.com/jindawn/oss-research.git ~/.claude/skills/oss-resea
 git clone https://github.com/jindawn/oss-research.git .claude/skills/oss-research
 ```
 
+#### Windows（PowerShell）
+
+个人安装：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.claude\skills\oss-research"
+```
+
+项目安装（在项目根目录运行）：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git ".claude\skills\oss-research"
+```
+
 可以使用自然语言请求研究仓库，也可以使用 `/oss-research`。其中斜杠命令是 Claude Code 的客户端语法，不属于 Agent Skills 标准。
 
 ### OpenAI Codex
+
+#### macOS / Linux（Bash 或 Zsh）
 
 个人安装：
 
@@ -74,15 +113,31 @@ git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-resea
 git clone https://github.com/jindawn/oss-research.git .agents/skills/oss-research
 ```
 
+#### Windows（PowerShell）
+
+个人安装：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
+```
+
+项目安装（在项目根目录运行）：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git ".agents\skills\oss-research"
+```
+
 也可以使用 Codex 内置的 `$skill-installer` 从 Git 仓库安装。显式调用可使用 `$oss-research` 或 `/skills` 选择器，也可以直接使用匹配的自然语言请求。`$name` 提及和 `/skills` 选择器都是 Codex 界面，不是可移植的 Agent Skills 语法。
 
 ### Gemini CLI
 
-从 Git 安装：
+在受支持的操作系统上，`gemini skills install` 命令相同：
 
 ```bash
 gemini skills install https://github.com/jindawn/oss-research.git
 ```
+
+#### macOS / Linux（Bash 或 Zsh）
 
 手动安装到共享目录：
 
@@ -90,9 +145,19 @@ gemini skills install https://github.com/jindawn/oss-research.git
 git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
+#### Windows（PowerShell）
+
+手动安装到共享目录：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
+```
+
 使用 `gemini skills list` 检查发现结果；手动修改后，必要时使用 `/skills reload`。这些是 Gemini CLI 的管理命令，不是通用显式调用语法。正常使用时直接用自然语言提出仓库研究请求，Gemini CLI 会决定是否激活 Skill，并可能请求激活确认。
 
 ### OpenCode
+
+#### macOS / Linux（Bash 或 Zsh）
 
 可移植的共享目录安装：
 
@@ -100,13 +165,59 @@ git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-resea
 git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
-OpenCode 还会从 `~/.config/opencode/skills/` 发现个人 Skill，以及从 `.opencode/skills/` 发现项目 Skill。正常使用时直接提出自然语言请求；OpenCode 通过自己的 `skill` 工具向 Agent 提供 Skill。其官方文档没有定义 `/oss-research` 或 `$oss-research` 作为用户调用契约。
+也可以使用 OpenCode 原生的全局目录：
+
+```bash
+git clone https://github.com/jindawn/oss-research.git ~/.config/opencode/skills/oss-research
+```
+
+#### Windows（PowerShell）
+
+可移植的共享目录安装：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
+```
+
+也可以使用 OpenCode 原生的全局目录：
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.config\opencode\skills\oss-research"
+```
+
+OpenCode 还会从 `~/.config/opencode/skills/`（Windows 对应 `$env:USERPROFILE\.config\opencode\skills\`）发现个人 Skill，以及从 `.opencode/skills/` 发现项目 Skill。正常使用时直接提出自然语言请求；OpenCode 通过自己的 `skill` 工具向 Agent 提供 Skill。其官方文档没有定义 `/oss-research` 或 `$oss-research` 作为用户调用契约。
 
 ### 调用语法说明
 
 Agent Skills 规范定义的是 Skill 目录、`SKILL.md` 元数据和可选资源，并不标准化斜杠命令、`$name` 提及、客户端菜单、激活确认或 CLI 管理命令。
 
 因此，跨客户端测试应优先使用完全相同的自然语言输入。显式调用或管理命令只能作为发现故障排查，不能当作自动触发通过的证据。
+
+### 多客户端共用一个工作副本（macOS / Linux）
+
+```bash
+git clone https://github.com/jindawn/oss-research.git /path/to/oss-research
+mkdir -p ~/.agents/skills ~/.claude/skills
+ln -s /path/to/oss-research ~/.agents/skills/oss-research
+ln -s /path/to/oss-research ~/.claude/skills/oss-research
+```
+
+Codex、Gemini CLI 和 OpenCode 共用 `.agents/skills` 别名；Claude Code 使用 `.claude/skills`，因此需要第二个链接。
+
+### 多客户端共用一个工作副本（Windows PowerShell）
+
+使用目录 Junction 指向同一个克隆目录：
+
+```powershell
+$repoPath = "$env:USERPROFILE\src\oss-research"
+git clone https://github.com/jindawn/oss-research.git $repoPath
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+New-Item -ItemType Junction "$env:USERPROFILE\.agents\skills\oss-research" -Target $repoPath
+New-Item -ItemType Junction "$env:USERPROFILE\.claude\skills\oss-research" -Target $repoPath
+```
+
+OpenCode 的原生 Windows 全局目录对应 `$env:USERPROFILE\.config\opencode\skills\`。辅助脚本不依赖 POSIX Shell；如果 Windows 配置的是 `py` 启动器，请用 `py -3` 代替 `python3`。
 
 ## 快速使用
 

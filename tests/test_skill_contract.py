@@ -122,6 +122,9 @@ class SkillContractTests(unittest.TestCase):
         for client in ["Claude Code", "OpenAI Codex", "Gemini CLI", "OpenCode"]:
             with self.subTest(client=client):
                 self.assertIn(f"### {client}", readme)
+        self.assertIn("Choose commands by operating system", readme)
+        self.assertIn("Windows (PowerShell)", readme)
+        self.assertIn("$env:USERPROFILE", readme)
 
     def test_simplified_chinese_readme_is_available_and_installable(self) -> None:
         readme = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
@@ -132,6 +135,9 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("### Gemini CLI", readme)
         self.assertIn("### OpenCode", readme)
         self.assertIn("不属于 Agent Skills 标准", readme)
+        self.assertIn("按操作系统选择命令", readme)
+        self.assertIn("Windows（PowerShell）", readme)
+        self.assertIn("目录 Junction", readme)
         self.assertNotIn("<repository-url>", readme)
 
     def test_e2e_suite_uses_one_prompt_pattern_and_fixed_real_targets(self) -> None:

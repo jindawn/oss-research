@@ -4,7 +4,7 @@ Evidence-driven open-source project intelligence as a portable Agent Skill.
 
 [简体中文文档](README.zh-CN.md)
 
-> Current public release: [`v0.1.0-rc.2`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.2). This release candidate is installable and usable, while cross-client acceptance testing continues before the stable `v0.1.0` release.
+> Current public release: [`v0.1.0-rc.3`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.3). This release candidate is installable and usable, while cross-client acceptance testing continues before the stable `v0.1.0` release.
 
 Give an agent a GitHub, Gitee, GitLab, Codeberg, SourceHut, self-hosted Git, or local repository. The skill guides it from repository inspection through problem and product analysis, competitive discovery, and an explicit adoption recommendation.
 
@@ -44,9 +44,32 @@ These paths were checked against the official [Claude Code skills documentation]
 
 ## Install
 
-The commands below install the published repository directly. Add `--branch v0.1.0-rc.2 --depth 1` to a `git clone` command when you want to pin the current release candidate instead of following the default branch.
+The commands below install the published repository directly. Add `--branch v0.1.0-rc.3 --depth 1` to a `git clone` command when you want to pin the current release candidate instead of following the default branch.
+
+### Choose commands by operating system
+
+| Operating system | Shell examples | Personal home directory | Path convention |
+| --- | --- | --- | --- |
+| macOS / Linux | Bash or Zsh | `~` or `$HOME` | Use the POSIX commands below. |
+| Windows | PowerShell | `$env:USERPROFILE` | Use the PowerShell commands below; do not paste `~/.agents` or `~/.claude` as a Windows path. |
+
+Git is required on every platform. Project-local paths such as `.claude/skills/` and `.agents/skills/` are relative to the project root and use the same spelling on all platforms.
+
+If the personal parent directories do not exist, create them once before using the client-specific clone commands:
+
+```bash
+mkdir -p ~/.claude/skills ~/.agents/skills ~/.config/opencode/skills
+```
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills", "$env:USERPROFILE\.config\opencode\skills" | Out-Null
+```
+
+For a project-local install, run `mkdir -p .claude/skills .agents/skills` on macOS/Linux or `New-Item -ItemType Directory -Force ".claude\skills", ".agents\skills" | Out-Null` in PowerShell before cloning.
 
 ### Claude Code
+
+#### macOS / Linux (Bash or Zsh)
 
 Personal installation:
 
@@ -60,9 +83,25 @@ Project installation:
 git clone https://github.com/jindawn/oss-research.git .claude/skills/oss-research
 ```
 
+#### Windows (PowerShell)
+
+Personal installation:
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.claude\skills\oss-research"
+```
+
+Project installation (run from the project root):
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git ".claude\skills\oss-research"
+```
+
 Invoke it as `/oss-research`, or ask Claude Code to analyze a repository in natural language. The slash command is Claude Code syntax, not part of the Agent Skills specification.
 
 ### OpenAI Codex
+
+#### macOS / Linux (Bash or Zsh)
 
 Personal installation:
 
@@ -76,15 +115,31 @@ Project installation:
 git clone https://github.com/jindawn/oss-research.git .agents/skills/oss-research
 ```
 
+#### Windows (PowerShell)
+
+Personal installation:
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
+```
+
+Project installation (run from the project root):
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git ".agents\skills\oss-research"
+```
+
 You can also ask Codex's built-in `$skill-installer` to install the skill from its Git repository. Invoke it explicitly as `$oss-research`, choose it from `/skills`, or use a matching natural-language request. The `$name` mention and `/skills` selector are Codex interfaces, not portable Agent Skills syntax.
 
 ### Gemini CLI
 
-Install from Git:
+The `gemini skills install` command is the same on supported operating systems:
 
 ```bash
 gemini skills install https://github.com/jindawn/oss-research.git
 ```
+
+#### macOS / Linux (Bash or Zsh)
 
 For a manual shared-path installation:
 
@@ -92,9 +147,19 @@ For a manual shared-path installation:
 git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
+#### Windows (PowerShell)
+
+For a manual shared-path installation:
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
+```
+
 Use `gemini skills list` to verify discovery and `/skills reload` after a manual change if necessary. These are Gemini CLI management commands. For normal use, make the repository-analysis request in natural language; Gemini CLI decides whether to activate the skill and may ask for activation confirmation.
 
 ### OpenCode
+
+#### macOS / Linux (Bash or Zsh)
 
 Portable shared-path installation:
 
@@ -102,7 +167,27 @@ Portable shared-path installation:
 git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
-OpenCode also discovers personal skills from `~/.config/opencode/skills/` and project skills from `.opencode/skills/`.
+Alternatively, use OpenCode's native global directory:
+
+```bash
+git clone https://github.com/jindawn/oss-research.git ~/.config/opencode/skills/oss-research
+```
+
+#### Windows (PowerShell)
+
+Portable shared-path installation:
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
+```
+
+Alternatively, use OpenCode's native global directory:
+
+```powershell
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.config\opencode\skills\oss-research"
+```
+
+OpenCode also discovers personal skills from `~/.config/opencode/skills/` (Windows: `$env:USERPROFILE\.config\opencode\skills\`) and project skills from `.opencode/skills/`.
 
 Use a matching natural-language request. OpenCode exposes skills to the agent through its native `skill` tool; its documentation does not define `/oss-research` or `$oss-research` as a user-facing invocation contract.
 
@@ -119,7 +204,7 @@ The Agent Skills specification defines the skill directory, `SKILL.md`, metadata
 
 Use natural language when testing portability. Explicit-invocation smoke tests are useful for discovery troubleshooting, but must be reported separately from automatic-trigger results.
 
-### One checkout for several clients
+### One checkout for several clients (macOS / Linux)
 
 On macOS or Linux, keep one checkout and link it into discovery paths:
 
@@ -132,20 +217,17 @@ ln -s /path/to/oss-research ~/.claude/skills/oss-research
 
 Codex, Gemini CLI, and OpenCode share the `.agents/skills` alias. Claude Code currently uses `.claude/skills`, so it needs the second link.
 
-### Windows PowerShell
+### One checkout for several clients (Windows PowerShell)
 
-Codex, Gemini CLI, or OpenCode shared-path installation:
+Keep one checkout and create directory junctions for the shared discovery paths:
 
 ```powershell
+$repoPath = "$env:USERPROFILE\src\oss-research"
+git clone https://github.com/jindawn/oss-research.git $repoPath
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
-git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
-```
-
-Claude Code installation:
-
-```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.claude\skills\oss-research"
+New-Item -ItemType Junction "$env:USERPROFILE\.agents\skills\oss-research" -Target $repoPath
+New-Item -ItemType Junction "$env:USERPROFILE\.claude\skills\oss-research" -Target $repoPath
 ```
 
 The helper scripts do not rely on POSIX shell features. Run them with `py -3` instead of `python3` when that is the configured Windows launcher.

@@ -413,40 +413,6 @@ Claude / DeepSeek：
 
 # P2：发布工程
 
-## TODO-201：增加 CI
-
-### 目标
-
-让 GitHub 自动验证项目。
-
-### 建议环境
-
-Python：
-
-* 3.9
-* 当前最新稳定版本
-
-操作系统尽可能覆盖：
-
-* Linux
-* macOS
-* Windows
-
-### CI 至少运行
-
-* Unit Test
-* Skill Contract Test
-* Helper Script Test
-* Agent Skills Validation
-
-### 验收标准
-
-* CI 文件进入 Git；
-* GitHub Actions 真正执行成功；
-* 不增加无必要运行时依赖。
-
----
-
 ## TODO-202：发布正式版 v0.1.0
 
 ### 前置条件

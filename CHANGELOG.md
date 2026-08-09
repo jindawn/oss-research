@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Engineering
+
+- Completed `TODO-201`: added GitHub Actions CI at `.github/workflows/ci.yml`.
+- Matrix: Python 3.9 + 3.13, on ubuntu-latest / macos-latest / windows-latest.
+- CI runs unit tests (`test_normalize_repo_url.py`, `test_collect_local_metrics.py`), skill contract tests (`test_skill_contract.py`), and Agent Skills validation (`agentskills validate .` via `skills-ref`).
+- No runtime dependencies added; only `pytest`, `pyyaml`, and `skills-ref` are installed in CI.
+
 ### Validation
 
 - Completed `TODO-003` with OpenCode `1.17.8`, the fixed `v0.1.0-rc.3` commit, `openrouter/google/gemini-3.1-flash-lite`, an isolated plan-mode workspace, and the exact shared Umami prompt.

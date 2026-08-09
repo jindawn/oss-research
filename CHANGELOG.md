@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.1.0-rc.2] - 2026-08-09
+
+### Documentation
+
+- Added [`README.zh-CN.md`](README.zh-CN.md), covering installation, client-specific invocation syntax, usage, safety, validation, and release status for Chinese-speaking users.
+- Added language links between the English and Simplified Chinese README files.
+- Added a contract test to keep the Chinese installation guide present and free of repository URL placeholders.
+
 ## [0.1.0-rc.1] - 2026-08-09
 
 ### Release
@@ -23,5 +31,6 @@
 - Post-change verification: 25/25 automated tests passed and `skills-ref` returned `Valid skill`.
 - Completion record commit: `441c3b0` (`test: record Claude DeepSeek Umami E2E rerun`).
 
-[Unreleased]: https://github.com/jindawn/oss-research/compare/v0.1.0-rc.1...HEAD
+[Unreleased]: https://github.com/jindawn/oss-research/compare/v0.1.0-rc.2...HEAD
+[0.1.0-rc.2]: https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.2
 [0.1.0-rc.1]: https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.1

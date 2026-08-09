@@ -123,6 +123,17 @@ class SkillContractTests(unittest.TestCase):
             with self.subTest(client=client):
                 self.assertIn(f"### {client}", readme)
 
+    def test_simplified_chinese_readme_is_available_and_installable(self) -> None:
+        readme = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        self.assertIn("[English](README.md)", readme)
+        self.assertIn("https://github.com/jindawn/oss-research.git", readme)
+        self.assertIn("### Claude Code", readme)
+        self.assertIn("### OpenAI Codex", readme)
+        self.assertIn("### Gemini CLI", readme)
+        self.assertIn("### OpenCode", readme)
+        self.assertIn("不属于 Agent Skills 标准", readme)
+        self.assertNotIn("<repository-url>", readme)
+
     def test_e2e_suite_uses_one_prompt_pattern_and_fixed_real_targets(self) -> None:
         matrix = (E2E / "matrix.md").read_text(encoding="utf-8")
         prompt_prefix = (

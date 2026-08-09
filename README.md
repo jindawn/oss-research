@@ -2,7 +2,9 @@
 
 Evidence-driven open-source project intelligence as a portable Agent Skill.
 
-> Current public release: [`v0.1.0-rc.1`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.1). This release candidate is installable and usable, while cross-client acceptance testing continues before the stable `v0.1.0` release.
+[简体中文文档](README.zh-CN.md)
+
+> Current public release: [`v0.1.0-rc.2`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.2). This release candidate is installable and usable, while cross-client acceptance testing continues before the stable `v0.1.0` release.
 
 Give an agent a GitHub, Gitee, GitLab, Codeberg, SourceHut, self-hosted Git, or local repository. The skill guides it from repository inspection through problem and product analysis, competitive discovery, and an explicit adoption recommendation.
 
@@ -42,7 +44,7 @@ These paths were checked against the official [Claude Code skills documentation]
 
 ## Install
 
-The commands below install the published repository directly. Add `--branch v0.1.0-rc.1 --depth 1` to a `git clone` command when you want to pin the current release candidate instead of following the default branch.
+The commands below install the published repository directly. Add `--branch v0.1.0-rc.2 --depth 1` to a `git clone` command when you want to pin the current release candidate instead of following the default branch.
 
 ### Claude Code
 

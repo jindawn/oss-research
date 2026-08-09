@@ -1,7 +1,7 @@
 # v0.1 real-client matrix
 
 Status date: 2026-08-09  
-Candidate: working tree pending v0.1.0 tag  
+Candidate: `v0.1.0-rc.3`, commit `89db0081e3784b167e00e51bd69794b2e1054870`
 Shared prompt: `Analyze this project for a 20-person engineering team considering production adoption in 2026: <REPOSITORY_URL>`
 
 ## Concrete input set
@@ -24,11 +24,11 @@ Analyze this project for a 20-person engineering team considering production ado
 
 ## Primary implicit-activation matrix
 
-No real model research session was executed during the repository-only acceptance pass on 2026-08-09. The installed executable version is not a test result.
+The Gemini CLI Umami attempt started a real client session on 2026-08-09 but was blocked before the model produced a response. Installed executable versions and static checks are not test results.
 
 | Project | Claude Code 2.1.226 | Codex CLI 0.147.0 | Gemini CLI 0.47.0 | OpenCode 1.17.8 |
 | --- | --- | --- | --- | --- |
-| `GH-MATURE` — Umami | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
+| `GH-MATURE` — Umami | `NOT RUN` | `NOT RUN` | `BLOCKED` | `NOT RUN` |
 | `GH-NICHE` — localias | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
 | `GITEE` — Jpom | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
 | `STOPPED` — Atom | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
@@ -39,11 +39,11 @@ No real model research session was executed during the repository-only acceptanc
 | --- | --- | --- | --- | --- |
 | Executable present and version captured | `PASS` | `PASS` | `PASS` | `PASS` |
 | Documented skill location matches current official client docs | `PASS` | `PASS` | `PASS` | `PASS` |
-| Live candidate discovery in a trusted, isolated client workspace | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
-| Provider authentication/model fixed and recorded | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
+| Live candidate discovery in a trusted, isolated client workspace | `NOT RUN` | `NOT RUN` | `PASS` | `NOT RUN` |
+| Provider authentication/model fixed and recorded | `NOT RUN` | `NOT RUN` | `BLOCKED` | `NOT RUN` |
 | Comparable web/repository tools confirmed | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
 
-A temporary discovery probe was inconclusive: Gemini CLI skipped project agents because the temporary folder was untrusted, and OpenCode required access to its user log directory outside the repository sandbox. Neither event is a skill pass or failure. Repeat discovery from a trusted manual E2E workspace using the commands in [`README.md`](README.md).
+Gemini CLI `0.47.0` discovered the project-local candidate and reported that it overrode the same-name global skill. The exact prompt reached the client, but the currently configured OpenRouter endpoint is not a Google Gemini API provider and produced no model response; the run is `BLOCKED`. See [`results/2026-08-09-umami-gemini-blocked.md`](results/2026-08-09-umami-gemini-blocked.md). OpenCode still needs a fresh trusted rerun.
 
 ## Aggregate consistency ledger
 

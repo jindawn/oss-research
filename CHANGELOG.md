@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Validation
+
+- Re-attempted `TODO-002` with Gemini CLI `0.47.0`, `v0.1.0-rc.3`, plan mode, and the exact Umami smoke prompt. Project-local Skill Discovery passed, but Activation remained unknown and no report was produced.
+- The run remains `BLOCKED`: the OAuth route requires a supported account, while the only configured API-key provider is an OpenRouter OpenAI-compatible endpoint rather than a Google Gemini API endpoint. The exact run emitted only client init and user-message events before being stopped after 120 seconds.
+- No target code or dependency was executed. The unscored result is recorded in [`tests/e2e/results/2026-08-09-umami-gemini-blocked.md`](tests/e2e/results/2026-08-09-umami-gemini-blocked.md); raw evidence and hashes remain in the ignored artifact directory.
+
 ## [0.1.0-rc.3] - 2026-08-09
 
 ### Documentation

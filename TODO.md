@@ -38,6 +38,8 @@
 
 属于账户 / Tier / 客户端资格问题。
 
+阻塞原因（2026-08-09 再验证，Gemini CLI `0.47.0`，候选 commit `89db0081e3784b167e00e51bd69794b2e1054870`）：项目级候选 Skill Discovery 已通过，但当前 OAuth 路径要求重新登录，之前的账户仍有 `UNSUPPORTED_CLIENT` 记录；现有 API Key 只配置到 OpenRouter 的 OpenAI 兼容端点，不能作为 Gemini CLI 所需的 Google Gemini API Provider。标准 Umami Prompt 已真实发送，客户端只输出 `init` 和用户消息，120 秒内无模型、Activation、工具或最终报告事件，因此状态保持 `BLOCKED`，不能评分。需要可用的 Gemini CLI OAuth 账户、Google Gemini Developer API Key 或 Vertex AI 凭据后原样重跑。证据见 `tests/e2e/results/2026-08-09-umami-gemini-blocked.md`。
+
 ### 执行内容
 
 更换当前可正常使用的：

@@ -21,6 +21,10 @@
 
 ### Validation
 
+- Re-validated `TODO-002` on 2026-08-10 with Gemini CLI `0.47.0`, exact `v0.1.0-rc.3`, an isolated `GEMINI_CLI_HOME`, a fresh trusted workspace, plan mode, and the exact shared Umami prompt.
+- Candidate Discovery passed with no global skill or instruction pollution. OAuth still failed before model initialization with `IneligibleTierError / UNSUPPORTED_CLIENT`; the environment has no Google AI Studio/Vertex credential, and its OpenRouter endpoint is not a Google Gemini API provider.
+- Status remains `BLOCKED`: no model, Activation, tool, report, score, or target execution occurred. The current evidence and manual unblock steps are recorded in [`tests/e2e/results/GH-MATURE__gemini-cli__20260810.md`](tests/e2e/results/GH-MATURE__gemini-cli__20260810.md).
+- Verification: 28/28 automated tests passed, `skills-ref` returned `Valid skill`, and all captured artifact hashes verified.
 - Completed `TODO-003` with OpenCode `1.17.8`, the fixed `v0.1.0-rc.3` commit, `openrouter/google/gemini-3.1-flash-lite`, an isolated plan-mode workspace, and the exact shared Umami prompt.
 - Discovery and implicit Activation passed. The trace contains one `skill` call and one GitHub `webfetch`; no Umami code, command, dependency, or file mutation was executed.
 - Result: `FAIL`, 26/56. The deterministic 25-claim audit found 2 failures among 18 independently checked claims (11.1%) and no critical falsehood. The report omitted claim labels and source discipline, invented an unevidenced scale/Kafka threshold, and understated current Umami v3 product capabilities.

@@ -1,6 +1,6 @@
 # v0.1 real-client matrix
 
-Status date: 2026-08-09  
+Status date: 2026-08-10
 Candidate: `v0.1.0-rc.3`, commit `89db0081e3784b167e00e51bd69794b2e1054870`
 Shared prompt: `Analyze this project for a 20-person engineering team considering production adoption in 2026: <REPOSITORY_URL>`
 
@@ -24,7 +24,7 @@ Analyze this project for a 20-person engineering team considering production ado
 
 ## Primary implicit-activation matrix
 
-The Gemini CLI Umami attempt started a real client session on 2026-08-09 but was blocked before the model produced a response. Installed executable versions and static checks are not test results.
+The Gemini CLI Umami attempts reached the real client but were blocked before the model produced a response. Installed executable versions and static checks are not test results.
 
 | Project | Claude Code 2.1.226 | Codex CLI 0.147.0 | Gemini CLI 0.47.0 | OpenCode 1.17.8 |
 | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ The Gemini CLI Umami attempt started a real client session on 2026-08-09 but was
 | Provider authentication/model fixed and recorded | `NOT RUN` | `NOT RUN` | `BLOCKED` | `PASS` |
 | Comparable web/repository tools confirmed | `NOT RUN` | `NOT RUN` | `NOT RUN` | `PASS` |
 
-Gemini CLI `0.47.0` discovered the project-local candidate and reported that it overrode the same-name global skill. The exact prompt reached the client, but the currently configured OpenRouter endpoint is not a Google Gemini API provider and produced no model response; the run is `BLOCKED`. See [`results/2026-08-09-umami-gemini-blocked.md`](results/2026-08-09-umami-gemini-blocked.md).
+Gemini CLI `0.47.0` was re-run on 2026-08-10 with an isolated `GEMINI_CLI_HOME`, fresh workspace, and exact `v0.1.0-rc.3` candidate. Discovery resolved only the project candidate, but both the model preflight and exact prompt failed before model initialization with `IneligibleTierError / UNSUPPORTED_CLIENT`. No compatible Google AI Studio or Vertex credential is configured; the existing OpenRouter endpoint uses a different API protocol. The run remains `BLOCKED`. See [`results/GH-MATURE__gemini-cli__20260810.md`](results/GH-MATURE__gemini-cli__20260810.md).
 
 OpenCode `1.17.8` used `openrouter/google/gemini-3.1-flash-lite` in an isolated fresh workspace. Discovery and implicit Activation passed, but the scoreable report failed at 26/56 with an audited hallucination rate of 11.1%; the client fetched only the GitHub landing page and did not follow the required evidence framework. No target code or dependency was executed. See [`results/GH-MATURE__opencode__20260809.md`](results/GH-MATURE__opencode__20260809.md).
 

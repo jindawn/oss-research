@@ -40,6 +40,8 @@
 
 阻塞原因（2026-08-09 再验证，Gemini CLI `0.47.0`，候选 commit `89db0081e3784b167e00e51bd69794b2e1054870`）：项目级候选 Skill Discovery 已通过，但当前 OAuth 路径要求重新登录，之前的账户仍有 `UNSUPPORTED_CLIENT` 记录；现有 API Key 只配置到 OpenRouter 的 OpenAI 兼容端点，不能作为 Gemini CLI 所需的 Google Gemini API Provider。标准 Umami Prompt 已真实发送，客户端只输出 `init` 和用户消息，120 秒内无模型、Activation、工具或最终报告事件，因此状态保持 `BLOCKED`，不能评分。需要可用的 Gemini CLI OAuth 账户、Google Gemini Developer API Key 或 Vertex AI 凭据后原样重跑。证据见 `tests/e2e/results/2026-08-09-umami-gemini-blocked.md`。
 
+阻塞原因（2026-08-10 再验证，Gemini CLI `0.47.0`，同一候选 commit）：本次使用独立 `GEMINI_CLI_HOME` 和全新临时 Workspace，隔离了全局 `.env`、Skills、Extensions、历史和个人指令；Discovery 只解析到项目候选并通过。复制到临时 Home 的 OAuth 缓存在联网预检和标准 Umami Prompt 上都明确返回 `IneligibleTierError / UNSUPPORTED_CLIENT`，在模型初始化前退出。当前机器没有 Google Cloud CLI、ADC 或 Vertex 配置；唯一非 OAuth API 配置仍为 OpenRouter 的 OpenAI 兼容协议，不能直接充当 Gemini API。没有模型事件、Activation 或报告，仍不可评分。需要受支持的 Gemini CLI 账户、Google AI Studio Key 或 Vertex AI 凭据后原样重跑。证据见 `tests/e2e/results/GH-MATURE__gemini-cli__20260810.md`。
+
 ### 执行内容
 
 更换当前可正常使用的：

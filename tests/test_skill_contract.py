@@ -81,6 +81,20 @@ class SkillContractTests(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required.lower(), self.skill_text.lower())
 
+    def test_evidence_policy_prevents_advisory_version_inference(self) -> None:
+        """Regression: two models inferred CVE fix from version ordering."""
+        policy = (ROOT / "references" / "evidence-policy.md").read_text(encoding="utf-8")
+        lowered = policy.lower()
+        for required in [
+            "affected_versions",
+            "patched_versions",
+            "advisory publication date",
+            "higher version number",
+            "adoption recommendation",
+        ]:
+            with self.subTest(required=required):
+                self.assertIn(required.lower(), lowered)
+
     def test_report_template_has_all_numbered_sections(self) -> None:
         template = (ROOT / "assets" / "report-template.md").read_text(encoding="utf-8")
         headings = [int(number) for number in re.findall(r"^## (\d+)\.", template, re.MULTILINE)]

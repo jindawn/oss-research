@@ -50,6 +50,17 @@ Verify near the research date whenever possible:
 
 Always state the research date. If current verification is unavailable, write `Current status could not be independently verified` and do not replace current facts with model memory.
 
+## Security advisories
+
+When the research includes security posture, apply these constraints to every advisory or CVE:
+
+1. Read the advisory source data (GitHub Security Advisory, NVD, or equivalent). Do not rely on release notes or version ordering alone.
+2. Record `affected_versions` and `patched_versions` (or their equivalents) from the advisory. These fields are the authoritative fix record.
+3. Compare the advisory publication date against release dates. A release published before an advisory cannot be a deliberate fix for that advisory unless the advisory explicitly names it as patched.
+4. Do not infer that a vulnerability is fixed merely because a release with a higher version number exists. The presence of version N+1 does not prove that the issue disclosed after version N was addressed in N+1.
+5. For any advisory affecting the current or latest release, label the fix status as `FACT` only when the `patched_versions` field or an explicit maintainer statement confirms the fix. Otherwise label it `UNKNOWN` or `INFERENCE` with stated reasoning.
+6. High or Critical severity advisories that affect the latest release and have no confirmed fix must appear in the adoption recommendation and risk assessment.
+
 ## Conflicts and absence
 
 When sources conflict:

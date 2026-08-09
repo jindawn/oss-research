@@ -9,6 +9,16 @@
 - CI runs unit tests (`test_normalize_repo_url.py`, `test_collect_local_metrics.py`), skill contract tests (`test_skill_contract.py`), and Agent Skills validation (`agentskills validate .` via `skills-ref`).
 - No runtime dependencies added; only `pytest`, `pyyaml`, and `skills-ref` are installed in CI.
 
+### Skill Quality
+
+- Completed `TODO-110`: added explicit security advisory research methodology to `references/evidence-policy.md`.
+- Trigger evidence: two models (DeepSeek via Claude Code, Gemini Flash Lite via OpenCode) independently inferred CVE-2025-4317 was fixed in Umami v3.0.3 by version ordering, when the advisory `patched_versions` field specified v3.0.4.
+- Fix: 6 new rules in the evidence policy requiring agents to read `affected_versions` / `patched_versions` from advisory source data, compare advisory publication dates against release dates, and prohibit inferring fixes from version number ordering alone.
+- Added regression test `test_evidence_policy_prevents_advisory_version_inference` (5 subtests).
+- Post-change verification: 28/28 automated tests passed (90 subtests).
+- E2E improvement deferred to next client rerun.
+- No Umami-specific rules added; methodology is project-agnostic.
+
 ### Validation
 
 - Completed `TODO-003` with OpenCode `1.17.8`, the fixed `v0.1.0-rc.3` commit, `openrouter/google/gemini-3.1-flash-lite`, an isolated plan-mode workspace, and the exact shared Umami prompt.

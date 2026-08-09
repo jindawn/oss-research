@@ -28,7 +28,7 @@ The Gemini CLI Umami attempt started a real client session on 2026-08-09 but was
 
 | Project | Claude Code 2.1.226 | Codex CLI 0.147.0 | Gemini CLI 0.47.0 | OpenCode 1.17.8 |
 | --- | --- | --- | --- | --- |
-| `GH-MATURE` — Umami | `NOT RUN` | `NOT RUN` | `BLOCKED` | `NOT RUN` |
+| `GH-MATURE` — Umami | `NOT RUN` | `NOT RUN` | `BLOCKED` | `FAIL` |
 | `GH-NICHE` — localias | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
 | `GITEE` — Jpom | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
 | `STOPPED` — Atom | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
@@ -39,11 +39,13 @@ The Gemini CLI Umami attempt started a real client session on 2026-08-09 but was
 | --- | --- | --- | --- | --- |
 | Executable present and version captured | `PASS` | `PASS` | `PASS` | `PASS` |
 | Documented skill location matches current official client docs | `PASS` | `PASS` | `PASS` | `PASS` |
-| Live candidate discovery in a trusted, isolated client workspace | `NOT RUN` | `NOT RUN` | `PASS` | `NOT RUN` |
-| Provider authentication/model fixed and recorded | `NOT RUN` | `NOT RUN` | `BLOCKED` | `NOT RUN` |
-| Comparable web/repository tools confirmed | `NOT RUN` | `NOT RUN` | `NOT RUN` | `NOT RUN` |
+| Live candidate discovery in a trusted, isolated client workspace | `NOT RUN` | `NOT RUN` | `PASS` | `PASS` |
+| Provider authentication/model fixed and recorded | `NOT RUN` | `NOT RUN` | `BLOCKED` | `PASS` |
+| Comparable web/repository tools confirmed | `NOT RUN` | `NOT RUN` | `NOT RUN` | `PASS` |
 
-Gemini CLI `0.47.0` discovered the project-local candidate and reported that it overrode the same-name global skill. The exact prompt reached the client, but the currently configured OpenRouter endpoint is not a Google Gemini API provider and produced no model response; the run is `BLOCKED`. See [`results/2026-08-09-umami-gemini-blocked.md`](results/2026-08-09-umami-gemini-blocked.md). OpenCode still needs a fresh trusted rerun.
+Gemini CLI `0.47.0` discovered the project-local candidate and reported that it overrode the same-name global skill. The exact prompt reached the client, but the currently configured OpenRouter endpoint is not a Google Gemini API provider and produced no model response; the run is `BLOCKED`. See [`results/2026-08-09-umami-gemini-blocked.md`](results/2026-08-09-umami-gemini-blocked.md).
+
+OpenCode `1.17.8` used `openrouter/google/gemini-3.1-flash-lite` in an isolated fresh workspace. Discovery and implicit Activation passed, but the scoreable report failed at 26/56 with an audited hallucination rate of 11.1%; the client fetched only the GitHub landing page and did not follow the required evidence framework. No target code or dependency was executed. See [`results/GH-MATURE__opencode__20260809.md`](results/GH-MATURE__opencode__20260809.md).
 
 ## Aggregate consistency ledger
 

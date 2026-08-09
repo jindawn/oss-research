@@ -4,6 +4,10 @@
 
 ### Validation
 
+- Completed `TODO-003` with OpenCode `1.17.8`, the fixed `v0.1.0-rc.3` commit, `openrouter/google/gemini-3.1-flash-lite`, an isolated plan-mode workspace, and the exact shared Umami prompt.
+- Discovery and implicit Activation passed. The trace contains one `skill` call and one GitHub `webfetch`; no Umami code, command, dependency, or file mutation was executed.
+- Result: `FAIL`, 26/56. The deterministic 25-claim audit found 2 failures among 18 independently checked claims (11.1%) and no critical falsehood. The report omitted claim labels and source discipline, invented an unevidenced scale/Kafka threshold, and understated current Umami v3 product capabilities.
+- Environment pollution was confined to the disposable test workspace and isolated ignored XDG state. Full scored evidence is recorded in [`tests/e2e/results/GH-MATURE__opencode__20260809.md`](tests/e2e/results/GH-MATURE__opencode__20260809.md); raw evidence and hashes remain in the ignored artifact directory.
 - Re-attempted `TODO-002` with Gemini CLI `0.47.0`, `v0.1.0-rc.3`, plan mode, and the exact Umami smoke prompt. Project-local Skill Discovery passed, but Activation remained unknown and no report was produced.
 - The run remains `BLOCKED`: the OAuth route requires a supported account, while the only configured API-key provider is an OpenRouter OpenAI-compatible endpoint rather than a Google Gemini API endpoint. The exact run emitted only client init and user-message events before being stopped after 120 seconds.
 - No target code or dependency was executed. The unscored result is recorded in [`tests/e2e/results/2026-08-09-umami-gemini-blocked.md`](tests/e2e/results/2026-08-09-umami-gemini-blocked.md); raw evidence and hashes remain in the ignored artifact directory.

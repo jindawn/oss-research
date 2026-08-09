@@ -66,40 +66,6 @@
 
 ---
 
-## TODO-003：完成 OpenCode Umami E2E
-
-### 目标
-
-获得第一份可评分的 OpenCode 完整 E2E 报告。
-
-### 当前阻塞
-
-之前免费 Provider 连续出现：
-
-`Rate limit exceeded`
-
-### 执行内容
-
-更换具有可用额度的 Provider / Model。
-
-不要为了 Provider 限流修改 `oss-research`。
-
-执行标准 Umami Smoke Prompt。
-
-### 验收标准
-
-必须：
-
-* OpenCode 成功生成完整报告；
-* Skill Discovery 有明确证据；
-* Activation 能确认时记录；
-* 完成 14 项评分；
-* 完成事实审计；
-* 记录环境污染风险；
-* 没有执行目标项目代码。
-
----
-
 ## TODO-004：重新执行四客户端 Umami Smoke Gate
 
 ### 前置依赖

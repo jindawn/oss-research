@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.0-rc.1] - 2026-08-09
+
+### Release
+
+- Published the first installable public release candidate of the portable `oss-research` Agent Skill.
+- Added concrete GitHub installation commands for Claude Code, OpenAI Codex, Gemini CLI, and OpenCode, including macOS, Linux, and Windows paths.
+- Kept client-specific invocation syntax distinct from the Agent Skills specification.
+- This is a release candidate, not the stable `v0.1.0`: Gemini CLI and OpenCode E2E runs and the remaining release gates are still pending.
 
 ### Validation
 
@@ -13,3 +22,6 @@
 - Full raw trace, report, audit, blocked preflight attempt and SHA-256 manifest are stored in the ignored local artifact directory `tests/e2e/artifacts/RC1-20260809-claude-deepseek-rerun2/`.
 - Post-change verification: 25/25 automated tests passed and `skills-ref` returned `Valid skill`.
 - Completion record commit: `441c3b0` (`test: record Claude DeepSeek Umami E2E rerun`).
+
+[Unreleased]: https://github.com/jindawn/oss-research/compare/v0.1.0-rc.1...HEAD
+[0.1.0-rc.1]: https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.1

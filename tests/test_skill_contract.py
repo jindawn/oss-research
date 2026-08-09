@@ -113,6 +113,16 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("not a portable explicit-call syntax", readme)
         self.assertIn("no portable user slash command", readme)
 
+    def test_readme_install_commands_use_the_public_repository(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        repository_url = "https://github.com/jindawn/oss-research.git"
+        self.assertNotIn("<repository-url>", readme)
+        self.assertNotIn("<repo-url>", readme)
+        self.assertGreaterEqual(readme.count(repository_url), 10)
+        for client in ["Claude Code", "OpenAI Codex", "Gemini CLI", "OpenCode"]:
+            with self.subTest(client=client):
+                self.assertIn(f"### {client}", readme)
+
     def test_e2e_suite_uses_one_prompt_pattern_and_fixed_real_targets(self) -> None:
         matrix = (E2E / "matrix.md").read_text(encoding="utf-8")
         prompt_prefix = (

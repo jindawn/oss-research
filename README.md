@@ -2,6 +2,8 @@
 
 Evidence-driven open-source project intelligence as a portable Agent Skill.
 
+> Current public release: [`v0.1.0-rc.1`](https://github.com/jindawn/oss-research/releases/tag/v0.1.0-rc.1). This release candidate is installable and usable, while cross-client acceptance testing continues before the stable `v0.1.0` release.
+
 Give an agent a GitHub, Gitee, GitLab, Codeberg, SourceHut, self-hosted Git, or local repository. The skill guides it from repository inspection through problem and product analysis, competitive discovery, and an explicit adoption recommendation.
 
 `oss-research` is not a README summarizer and not a generic code-review prompt. Its default output combines:
@@ -32,7 +34,7 @@ The implementation intentionally excludes vendor-only frontmatter, hard-coded to
 | --- | --- | --- |
 | Claude Code | Yes | `~/.claude/skills/oss-research/` or `.claude/skills/oss-research/` |
 | OpenAI Codex | Yes | `~/.agents/skills/oss-research/` or `.agents/skills/oss-research/` |
-| Gemini CLI | Yes | `gemini skills install <repo-url>` or `~/.agents/skills/oss-research/` |
+| Gemini CLI | Yes | `gemini skills install https://github.com/jindawn/oss-research.git` or `~/.agents/skills/oss-research/` |
 | OpenCode | Yes | `~/.agents/skills/oss-research/`, `.agents/skills/oss-research/`, or its native skill directory |
 | Other Agent Skills clients | Expected | Any discovery path supported by the client |
 
@@ -40,20 +42,20 @@ These paths were checked against the official [Claude Code skills documentation]
 
 ## Install
 
-Replace `<repository-url>` below with the published Git URL for this repository.
+The commands below install the published repository directly. Add `--branch v0.1.0-rc.1 --depth 1` to a `git clone` command when you want to pin the current release candidate instead of following the default branch.
 
 ### Claude Code
 
 Personal installation:
 
 ```bash
-git clone <repository-url> ~/.claude/skills/oss-research
+git clone https://github.com/jindawn/oss-research.git ~/.claude/skills/oss-research
 ```
 
 Project installation:
 
 ```bash
-git clone <repository-url> .claude/skills/oss-research
+git clone https://github.com/jindawn/oss-research.git .claude/skills/oss-research
 ```
 
 Invoke it as `/oss-research`, or ask Claude Code to analyze a repository in natural language. The slash command is Claude Code syntax, not part of the Agent Skills specification.
@@ -63,13 +65,13 @@ Invoke it as `/oss-research`, or ask Claude Code to analyze a repository in natu
 Personal installation:
 
 ```bash
-git clone <repository-url> ~/.agents/skills/oss-research
+git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
 Project installation:
 
 ```bash
-git clone <repository-url> .agents/skills/oss-research
+git clone https://github.com/jindawn/oss-research.git .agents/skills/oss-research
 ```
 
 You can also ask Codex's built-in `$skill-installer` to install the skill from its Git repository. Invoke it explicitly as `$oss-research`, choose it from `/skills`, or use a matching natural-language request. The `$name` mention and `/skills` selector are Codex interfaces, not portable Agent Skills syntax.
@@ -79,13 +81,13 @@ You can also ask Codex's built-in `$skill-installer` to install the skill from i
 Install from Git:
 
 ```bash
-gemini skills install <repository-url>
+gemini skills install https://github.com/jindawn/oss-research.git
 ```
 
 For a manual shared-path installation:
 
 ```bash
-git clone <repository-url> ~/.agents/skills/oss-research
+git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
 Use `gemini skills list` to verify discovery and `/skills reload` after a manual change if necessary. These are Gemini CLI management commands. For normal use, make the repository-analysis request in natural language; Gemini CLI decides whether to activate the skill and may ask for activation confirmation.
@@ -95,7 +97,7 @@ Use `gemini skills list` to verify discovery and `/skills reload` after a manual
 Portable shared-path installation:
 
 ```bash
-git clone <repository-url> ~/.agents/skills/oss-research
+git clone https://github.com/jindawn/oss-research.git ~/.agents/skills/oss-research
 ```
 
 OpenCode also discovers personal skills from `~/.config/opencode/skills/` and project skills from `.opencode/skills/`.
@@ -120,7 +122,7 @@ Use natural language when testing portability. Explicit-invocation smoke tests a
 On macOS or Linux, keep one checkout and link it into discovery paths:
 
 ```bash
-git clone <repository-url> /path/to/oss-research
+git clone https://github.com/jindawn/oss-research.git /path/to/oss-research
 mkdir -p ~/.agents/skills ~/.claude/skills
 ln -s /path/to/oss-research ~/.agents/skills/oss-research
 ln -s /path/to/oss-research ~/.claude/skills/oss-research
@@ -134,14 +136,14 @@ Codex, Gemini CLI, or OpenCode shared-path installation:
 
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
-git clone <repository-url> "$env:USERPROFILE\.agents\skills\oss-research"
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.agents\skills\oss-research"
 ```
 
 Claude Code installation:
 
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-git clone <repository-url> "$env:USERPROFILE\.claude\skills\oss-research"
+git clone https://github.com/jindawn/oss-research.git "$env:USERPROFILE\.claude\skills\oss-research"
 ```
 
 The helper scripts do not rely on POSIX shell features. Run them with `py -3` instead of `python3` when that is the configured Windows launcher.

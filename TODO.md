@@ -405,4 +405,30 @@ Claude / DeepSeek：
 
 正式公开版本。
 
+### 当前发布审计（2026-08-11）
+
+结论：`HOLD`。当前不得创建 `v0.1.0` Tag 或 GitHub Release；本 TODO 保留。
+
+| 发布门禁 | 状态 | 当前证据 |
+| --- | --- | --- |
+| 自动化测试通过 | `PASS` | 当前本地 32/32（123 subtests）；[GitHub Actions run 31503862859](https://github.com/jindawn/oss-research/actions/runs/31503862859) 的 Python 3.9 / 3.13 × Ubuntu / macOS / Windows 六个作业全部通过。 |
+| Agent Skills 校验通过 | `PASS` | 同一远端运行的 `Agent Skills Validation` 通过；CI 使用具名 Workspace 路径，避免 `skills-ref` 将 `.` 解析为空目录名。 |
+| Codex E2E 通过 | `NOT MET` | 固定矩阵中的 Codex 四个项目均为 `NOT RUN`；当前额度阻塞见 TODO-111。 |
+| Claude Code 有可靠 E2E 证据 | `NOT MET` | 现有可评分运行来自不同候选提交，结果为 [`FAIL` 35/56](tests/e2e/results/2026-08-09-umami-claude-deepseek-rerun2.md)，并包含关键安全补丁状态错误，不能代表当前候选通过。 |
+| Gemini CLI 有真实完整 E2E | `NOT MET` | 当前为 [`BLOCKED`](tests/e2e/results/GH-MATURE__gemini-cli__20260810.md)：模型初始化前被 Google 账户 / 凭据条件拦截，没有报告或评分。 |
+| OpenCode 有真实完整 E2E | `NOT MET` | Umami 运行可评分但为 [`FAIL` 26/56](tests/e2e/results/GH-MATURE__opencode__20260809.md)，审计幻觉率 11.1%；其余三个项目为 `NOT RUN`。 |
+| 没有已知严重安全回归 | `UNKNOWN` | 已运行的 Claude / OpenCode 证据均未执行目标项目代码或依赖，但 16 格真实客户端矩阵未完成，不能外推为全客户端安全通过。 |
+| 没有未处理的可复现关键事实错误 | `NOT MET` | TODO-110 已补充通用安全公告证据规则，但尚无当前候选的同 Prompt 真实 E2E 复验能够证明此前关键错误已消失。 |
+| Known Limitations 已写入 README | `PASS` | 英文 `Known limitations` 与中文 `已知限制` 均已存在，首页同时声明稳定版仍在跨客户端验收中。 |
+| 正式 Tag / Release 存在 | `NOT MET` | GitHub 当前只有 `v0.1.0-rc.1`、`v0.1.0-rc.2`、`v0.1.0-rc.3` 三个 Pre-release；没有 `v0.1.0`。 |
+
+固定 16 次主矩阵当前合计：`PASS 0 / FAIL 1 / BLOCKED 1 / NOT RUN 14`。矩阵候选仍为 `v0.1.0-rc.3` commit `89db0081e3784b167e00e51bd69794b2e1054870`；静态测试、旧候选运行或其他模型运行都不得填充缺失单元格。
+
+解除 `HOLD` 的顺序：
+
+1. 先解除 TODO-002 的 Gemini 凭据 / 账户阻塞与 TODO-111 的 Codex 额度阻塞；
+2. 完成 TODO-004 的发布门禁复验，并按 TODO-101、TODO-102、TODO-103、TODO-104 完成剩余真实矩阵；
+3. 对当前固定候选使用完全相同 Prompt 复跑，逐项满足评分、Evidence Discipline、幻觉率、安全与跨客户端结构门禁；
+4. 只有全部门禁通过后，才更新 Compatibility Matrix / CHANGELOG / Release Notes，并创建 `v0.1.0` Tag 和正式 GitHub Release。
+
 ---

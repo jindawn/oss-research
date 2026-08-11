@@ -236,6 +236,12 @@
 
 ## TODO-104：形成完整跨客户端 E2E 基线
 
+### 当前阻塞
+
+阻塞原因（2026-08-11，矩阵完整性审计）：以 `tests/e2e/matrix.md` 的固定 `v0.1.0-rc.3` 候选为准，16 个主 Run 当前为 14 个 `NOT RUN`、1 个 Gemini CLI `BLOCKED`、1 个 OpenCode `FAIL`、0 个 `PASS`；四个项目都没有四份可评分输出，所以 Aggregate consistency ledger 正确保持四行 `NOT RUN`。仓库另有 Claude Code/DeepSeek Umami `FAIL` 报告，但它测试的是不同 Skill Commit `b92e4c7ccf4fc1e22b32649c28e35bf18737e0c4`，根据“同一轮不能混用不同版本 Skill”的规则，不能拿来补齐固定 RC3 矩阵。Trigger boundary 报告使用的也不是标准采用 Prompt，不能替代主 Run。此时生成项目级一致性、Skill 共性问题、平台特有问题或发布结论都会伪造缺失数据。
+
+解锁顺序：先完成 TODO-002 的 Gemini CLI Umami 真实完整 Run，再执行 TODO-004 并得到 `GO`；随后在同一冻结候选上完成 Umami 缺失客户端以及 TODO-101、TODO-102、TODO-103 的全部可运行客户端 Run，保留阻塞客户端的真实记录。只有每个项目均具备四客户端可评分结果或明确且可审计的最终阻塞处置后，才能逐 Run 填齐 Client、Version、Provider、Model、Reasoning、Discovery、Activation、Score、Hallucination、Critical Error、Safety、Token/Context 和 Commit SHA，再计算项目级结构一致性及发布结论。已增加自动化契约，确保任一项目含 `BLOCKED`/`NOT RUN` 时 Aggregate ledger 不能出现伪评分；31/31 自动化测试通过，但静态契约不能替代缺失的真实 Run。
+
 ### 前置依赖
 
 完成：

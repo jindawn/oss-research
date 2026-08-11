@@ -249,6 +249,26 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("Maximum 56", scorecard)
         self.assertIn("all 16 primary implicit-activation runs", scorecard)
 
+    def test_incomplete_primary_runs_cannot_produce_aggregate_scores(self) -> None:
+        matrix = (E2E / "matrix.md").read_text(encoding="utf-8")
+        primary = matrix.split("## Primary implicit-activation matrix", 1)[1]
+        primary = primary.split("## Current preconditions", 1)[0]
+        aggregate = matrix.split("## Aggregate consistency ledger", 1)[1]
+        project_ids = ["GH-MATURE", "GH-NICHE", "GITEE", "STOPPED"]
+        for project_id in project_ids:
+            with self.subTest(project_id=project_id):
+                run_row = next(line for line in primary.splitlines() if project_id in line)
+                statuses = re.findall(r"`(PASS|FAIL|BLOCKED|NOT RUN)`", run_row)
+                self.assertEqual(len(statuses), 4)
+                aggregate_row = next(
+                    line for line in aggregate.splitlines() if project_id in line
+                )
+                if any(status not in {"PASS", "FAIL"} for status in statuses):
+                    self.assertRegex(
+                        aggregate_row,
+                        r"\| — \| — \| `NOT RUN` \|$",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

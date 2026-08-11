@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "SKILL.md"
 E2E = ROOT / "tests" / "e2e"
+EXTENDED_BENCHMARKS = E2E / "extended-benchmarks.md"
 METADATA_ADAPTER_DECISION = ROOT / "docs" / "metadata-adapter-decision.md"
 METADATA_ADAPTER_DECISION_ZH = ROOT / "docs" / "metadata-adapter-decision.zh-CN.md"
 
@@ -193,6 +194,35 @@ class SkillContractTests(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertIn(target, matrix)
         self.assertGreaterEqual(matrix.count("`NOT RUN`"), 24)
+
+    def test_extended_benchmarks_add_only_distinct_non_release_cases(self) -> None:
+        extended = EXTENDED_BENCHMARKS.read_text(encoding="utf-8")
+        prompt_prefix = (
+            "Analyze this project for a 20-person engineering team considering "
+            "production adoption in 2026: "
+        )
+        self.assertEqual(extended.count(prompt_prefix), 7)
+        self.assertIn("does not change the fixed four-project primary suite", extended)
+        self.assertIn("Do not make this set a release gate", extended)
+        targets = [
+            ("EXT-DB-SHAPE", "https://github.com/duckdb/duckdb"),
+            ("EXT-AI-LIFECYCLE", "https://github.com/microsoft/autogen"),
+            (
+                "EXT-OTEL-DISTRO",
+                "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+            ),
+            ("EXT-IAC-LICENSE", "https://github.com/hashicorp/terraform"),
+            ("EXT-SEC-DATA", "https://github.com/aquasecurity/trivy"),
+            ("EXT-OPENCORE-BOUNDARY", "https://github.com/grafana/grafana"),
+        ]
+        ledger = extended.split("## Four-client execution ledger", 1)[1]
+        ledger = ledger.split("## Evaluator pressure", 1)[0]
+        for project_id, url in targets:
+            with self.subTest(project_id=project_id):
+                self.assertIn(url, extended)
+                row = next(line for line in ledger.splitlines() if project_id in line)
+                self.assertEqual(row.count("`NOT RUN`"), 4)
+        self.assertTrue((E2E / "extended-benchmarks.zh-CN.md").is_file())
 
     def test_e2e_scorecard_covers_release_dimensions(self) -> None:
         scorecard = (E2E / "scorecard-template.md").read_text(encoding="utf-8")

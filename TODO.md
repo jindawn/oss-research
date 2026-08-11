@@ -374,26 +374,3 @@ Claude / DeepSeek：
 正式公开版本。
 
 ---
-
-# P2：可选增强
-
-## TODO-211：增加更多真实 Benchmark 项目
-
-未来可考虑：
-
-* Database
-* AI Agent Framework
-* Observability
-* Infrastructure
-* Security
-* Open Core
-* License 争议项目
-* 被收购项目
-* 停止维护项目
-* 快速增长的小众项目
-
-原则：
-
-每增加一个项目，都必须对应一种新的 Failure Mode。
-
-不要为了增加 Benchmark 数量机械增加项目。

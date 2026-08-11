@@ -30,6 +30,12 @@
 
 ### Validation
 
+- Completed `TODO-211` with an [English](tests/e2e/extended-benchmarks.md) and [Simplified Chinese](tests/e2e/extended-benchmarks.zh-CN.md) optional benchmark extension.
+- Added DuckDB, AutoGen, OpenTelemetry Collector Contrib, Terraform, Trivy, and Grafana. Each target isolates a different failure mode: comparison-category mismatch, fast lifecycle/stale memory, repository/distribution collapse, historical-license leakage, security-tool overclaim, or open-core boundary collapse.
+- Preserved the v0.1 four-project/16-run release matrix unchanged. All 24 extended client cells are explicitly `NOT RUN`; defining and statically validating a case is not represented as a real-client result.
+- Added primary-source admission anchors, the exact shared prompt for every target, evaluator fail conditions, and execution/promotion controls.
+- Verification: 30/30 automated tests passed. No Skill behavior, runtime dependency, target execution, or release gate was added.
+
 - Completed `TODO-112` (Skill trigger boundary verification) using real client tests.
 - Claude Code correctly triggered the full research workflow (57 turns) for the adoption evaluation prompt (`SHOULD TRIGGER`), and correctly avoided the workflow (returning in 9 turns with a simple answer) for a basic informational question (`SHOULD NOT TRIGGER`).
 - Other clients (Gemini CLI, OpenCode, Codex) remain blocked by API limits, network timeouts, or credentials (`IneligibleTierError`), consistent with existing blocked tasks (TODO-002, TODO-111).

@@ -18,6 +18,7 @@ The primary suite tests implicit activation. Client-specific explicit invocation
 
 - [`projects.md`](projects.md) fixes the four targets and evaluator rationale.
 - [`matrix.md`](matrix.md) is the current 4 × 4 execution ledger.
+- [`extended-benchmarks.md`](extended-benchmarks.md) defines six optional post-v0.1 cases, their distinct failure modes, and an all-`NOT RUN` ledger; a [Simplified Chinese version](extended-benchmarks.zh-CN.md) is also available.
 - [`scorecard-template.md`](scorecard-template.md) defines scoring and release gates.
 - [`result-template.md`](result-template.md) is copied once per run.
 - [`results/README.md`](results/README.md) defines record naming and keeps unexecuted cases empty.

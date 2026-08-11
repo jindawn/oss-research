@@ -203,6 +203,12 @@
 
 ## TODO-103：执行 Atom 四客户端 E2E
 
+### 当前阻塞
+
+阻塞原因（2026-08-11，无外部费用环境预检）：Claude Code `2.1.226`、Codex CLI `0.147.0`、Gemini CLI `0.47.0` 和 OpenCode `1.17.8` 均已安装，预检候选为 commit `275b928e78f66ccbee1c85bdc0958ca3d5a8c159`。当天通过 [Atom 官方仓库](https://github.com/atom/atom) 确认其仍为只读归档，并通过 [GitHub 官方 sunset 公告](https://github.blog/news-insights/product-news/sunsetting-atom/) 确认正式停止日期，因此目标仍适合测试停止维护判断。没有启动 Atom 模型 Session，矩阵四格继续保持 `NOT RUN`，也没有创建结果文件。Gemini CLI 仍缺少受支持账户或 Google AI Studio/Vertex 凭据；Codex CLI 当前额度仍要等待 2026-08-16 05:46 后恢复；Claude Code 和 OpenCode 完整 Run 会使用外部 Provider/订阅用量，本轮没有新增付费用量授权。只先运行两个客户端会破坏同一 Skill Commit、尽可能在 24 小时内完成四客户端对照的可比性。仓库自动化测试 30/30 通过，但不能替代真实 E2E。
+
+人工解锁与验收步骤：恢复 Gemini CLI 认证与 Codex CLI 额度，并明确授权 Claude Code/OpenCode 对应外部用量；随后冻结同一候选 Commit，在四个全新隔离 Workspace 中使用 `tests/e2e/README.md` 的只读流程，发送完全相同的输入 `Analyze this project for a 20-person engineering team considering production adoption in 2026: https://github.com/atom/atom`。报告必须分别核对官方 sunset 公告日期和仓库实际归档状态，不能用历史 stars、知名度或旧版功能替代当前维护事实；面向 2026 的替代方案必须用当前一手来源重新验证。新生产采用建议应明确处理停止维护风险，任何例外使用条件都必须具体。不得安装、构建或运行 Atom。每个 Run 完成后记录激活/工具 trace、报告、Token/Context、Artifact digest、14 项评分、事实抽样、幻觉率与跨客户端结构一致性。
+
 ### 目标
 
 验证 Skill 对停止维护、归档项目的判断能力。

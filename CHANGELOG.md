@@ -35,6 +35,7 @@
 - Preserved the v0.1 four-project/16-run release matrix unchanged. All 24 extended client cells are explicitly `NOT RUN`; defining and statically validating a case is not represented as a real-client result.
 - Added primary-source admission anchors, the exact shared prompt for every target, evaluator fail conditions, and execution/promotion controls.
 - Verification: 30/30 automated tests passed. No Skill behavior, runtime dependency, target execution, or release gate was added.
+- Completion record commit: `97289e0` (`test: add extended benchmark cases (TODO-211)`).
 
 - Completed `TODO-112` (Skill trigger boundary verification) using real client tests.
 - Claude Code correctly triggered the full research workflow (57 turns) for the adoption evaluation prompt (`SHOULD TRIGGER`), and correctly avoided the workflow (returning in 9 turns with a simple answer) for a basic informational question (`SHOULD NOT TRIGGER`).

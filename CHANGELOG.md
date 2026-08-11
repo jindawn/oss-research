@@ -16,6 +16,7 @@
 - Any future implementation must remain optional, preserve no-token and rate-limit fallbacks, add no mandatory dependency, and first pass the documented real-client benchmark gates.
 - Added a contract regression test that prevents an Adapter helper from being introduced while the decision remains deferred.
 - Verification: 29/29 automated tests passed; no core Skill behavior, runtime dependency, or Adapter code was added.
+- Completion record commit: `8f6b29e` (`docs: evaluate hosted metadata adapters (TODO-210)`).
 
 ### Skill Quality
 

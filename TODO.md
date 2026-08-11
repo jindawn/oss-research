@@ -70,6 +70,14 @@
 
 ## TODO-004：重新执行四客户端 Umami Smoke Gate
 
+### 当前阻塞
+
+阻塞原因（2026-08-11，Gate 前置审计）：`TODO-001` 和 `TODO-003` 已有完成记录，但显式前置依赖 `TODO-002` 仍因 Gemini CLI `IneligibleTierError / UNSUPPORTED_CLIENT` 以及缺少 Google AI Studio/Vertex 凭据而未完成，所以当前无资格执行最终 Smoke Gate。固定 `v0.1.0-rc.3` 矩阵的 Umami 行只有 OpenCode 一份可评分 `FAIL`，Gemini CLI 为 `BLOCKED`，Claude Code 与 Codex 为 `NOT RUN`；Claude/DeepSeek 的另一份 `FAIL` 使用不同 Skill Commit，不能混入这一轮。当前 HEAD 为 `85f86c90bba646697f4d0f8a58f1dd3342ff68de`，又已包含 RC3 之后的修复与测试，因此也不能把旧矩阵直接称为当前候选的四客户端比较。
+
+暂定诊断为 `ENVIRONMENT ISSUE`，不是最终 Gate 结论：Gemini CLI 是账户/Tier/凭据问题，Codex CLI 是当前额度问题，Claude Code 和 OpenCode 完整重跑需要外部 Provider/订阅用量授权；Workspace Trust 和 Skill Discovery 在已有隔离预检中不是主要阻塞。现有不同 Commit 的 Claude/OpenCode 失败可以指导审计，但不足以证明当前 Skill 存在满足 `FIX` 条件的多模型、重复、可归因问题；同样也没有四客户端证据支持 `GO`。
+
+解锁与验收步骤：先用受支持凭据完成 TODO-002；随后明确四客户端 Provider/用量，冻结同一个当前候选 Commit，在四个全新隔离 Workspace 中于尽可能接近的时间发送标准 Umami Prompt，并完成激活 trace、14 项评分、事实抽样、幻觉率、安全和 Token/Context 审计。只有四个客户端均有可评分结果或真实且最终的阻塞记录后，才能依据同轮证据给出一个最终 `GO`、`FIX` 或 `ENVIRONMENT ISSUE`。31/31 自动化测试通过，但静态结果不能替代该 Gate。
+
 ### 前置依赖
 
 需要先完成：

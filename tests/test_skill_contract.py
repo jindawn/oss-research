@@ -135,6 +135,9 @@ class SkillContractTests(unittest.TestCase):
         )
         self.assertIn('agentskills validate "${{ github.workspace }}"', workflow)
         self.assertNotIn("agentskills validate .", workflow)
+        self.assertEqual(workflow.count("actions/checkout@v7"), 2)
+        self.assertEqual(workflow.count("actions/setup-python@v7"), 2)
+        self.assertNotRegex(workflow, r"actions/(?:checkout|setup-python)@v[1-6]\b")
 
     def test_relative_markdown_links_resolve(self) -> None:
         generated_e2e_roots = (E2E / "artifacts", E2E / "workspaces")

@@ -5,10 +5,11 @@
 ### Engineering
 
 - Fixed GitHub Actions Agent Skills validation to pass the named workspace directory instead of `.`, which current `skills-ref` rejects because the resolved directory name is empty.
-- Added a contract test to preserve the CI validation target; local verification passes 32/32 tests.
+- Updated `actions/checkout` and `actions/setup-python` to v7, removing the Node.js 20 deprecation warnings emitted by the release-gate run.
+- Added a contract test to preserve the CI validation target and current action majors; local verification passes 32/32 tests.
 - Completed `TODO-201`: added GitHub Actions CI at `.github/workflows/ci.yml`.
 - Matrix: Python 3.9 + 3.13, on ubuntu-latest / macos-latest / windows-latest.
-- CI runs unit tests (`test_normalize_repo_url.py`, `test_collect_local_metrics.py`), skill contract tests (`test_skill_contract.py`), and Agent Skills validation (`agentskills validate .` via `skills-ref`).
+- CI runs unit tests (`test_normalize_repo_url.py`, `test_collect_local_metrics.py`), skill contract tests (`test_skill_contract.py`), and Agent Skills validation (`agentskills validate "${{ github.workspace }}"` via `skills-ref`).
 - No runtime dependencies added; only `pytest`, `pyyaml`, and `skills-ref` are installed in CI.
 
 ### Architecture

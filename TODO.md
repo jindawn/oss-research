@@ -298,6 +298,8 @@ Claude / DeepSeek：
 
 阻塞原因（2026-08-10）：改后 Codex CLI `0.147.0` / `gpt-5.6-sol` / high reasoning 已在全新只读 Workspace 使用完全相同的 Umami Prompt 发起，但客户端在模型初始化前被当前 Codex 使用额度拦截，提示到 2026-08-16 05:46 后重试；trace 和报告均为空，不能形成优化后评分。自动化测试 29/29 已通过，但根据本文件规则，静态验证不能替代真实 E2E，因此 TODO-111 不删除。继续验收需要等待 Codex 额度恢复，或由用户明确授权使用已有 OpenCode / OpenRouter `google/gemini-3.1-flash-lite` 的同模型、同 Prompt 既有基线执行改后对照（可能产生外部 Provider 用量）。
 
+阻塞原因（2026-08-11）：已按用户授权使用 OpenCode `1.17.8` / OpenRouter `google/gemini-3.1-flash-lite`、全新隔离 Workspace、相同 Umami Prompt 做同模型对照。旧基线为 26/56、幻觉率 11.1%、总 Token 33,259，且只读取 1 个页面。四个改后样本均保留原始 trace：第一次完整但总 Token 51,164、质量下降；第二次总 Token 24,240 但只返回研究计划；第三次完整且拟评分约 27/56、Evidence Discipline 仍为 1、初审幻觉率约 10%，但总 Token 34,807；第四次总 Token 33,149，但标签、证据和事实质量下降，未通过幻觉率验收。结果表明这个已牺牲证据深度的低 Token 基线不适合证明“降低成本且质量不降”，继续压缩会过拟合单一弱模型。Codex 高上下文基线仍因额度阻塞；若不等待 2026-08-16，需要用户另行明确授权使用既有 Claude Code / DeepSeek 精确基线执行一次改后 E2E（旧运行费用约 USD 8.35，新运行可能产生相近外部 Provider 用量）。未通过 E2E 的候选改动已回退且未提交，TODO-111 不删除。
+
 ### 重点分析
 
 是否存在：
@@ -374,42 +376,6 @@ Claude / DeepSeek：
 ---
 
 # P2：可选增强
-
-## TODO-210：评估托管平台 Metadata Adapter
-
-### 目标
-
-评估是否值得增加：
-
-* GitHub
-* GitLab
-* Gitee
-
-可选 Metadata Adapter。
-
-### 约束
-
-Adapter 永远不能成为核心 Skill 的强制依赖。
-
-无 API、无 Token 时：
-
-`oss-research`
-
-必须仍然可以工作。
-
-### 验收标准
-
-先输出设计决策。
-
-只有证明：
-
-* 能提高可靠性；
-* 或显著降低 Token；
-* 或提高数据准确度；
-
-才允许实现。
-
----
 
 ## TODO-211：增加更多真实 Benchmark 项目
 

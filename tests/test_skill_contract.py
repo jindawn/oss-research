@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "SKILL.md"
 E2E = ROOT / "tests" / "e2e"
+METADATA_ADAPTER_DECISION = ROOT / "docs" / "metadata-adapter-decision.md"
+METADATA_ADAPTER_DECISION_ZH = ROOT / "docs" / "metadata-adapter-decision.zh-CN.md"
 
 
 def frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -108,8 +110,29 @@ class SkillContractTests(unittest.TestCase):
             with self.subTest(script=script.name):
                 compile(script.read_text(encoding="utf-8"), str(script), "exec")
 
+    def test_metadata_adapter_remains_deferred_without_benchmark_evidence(self) -> None:
+        decision = METADATA_ADAPTER_DECISION.read_text(encoding="utf-8").lower()
+        for required in [
+            "defer — do not implement for v0.1.0",
+            "optional",
+            "fall back",
+            "add no runtime dependency",
+            "20% lower median",
+            "github and gitee",
+        ]:
+            with self.subTest(required=required):
+                self.assertIn(required, decision)
+        decision_zh = METADATA_ADAPTER_DECISION_ZH.read_text(encoding="utf-8")
+        self.assertIn("DEFER — v0.1.0 暂不实现", decision_zh)
+        self.assertIn("不增加运行时依赖", decision_zh)
+        self.assertIn("至少覆盖 GitHub 和 Gitee", decision_zh)
+        self.assertFalse(list((ROOT / "scripts").glob("*adapter*")))
+
     def test_relative_markdown_links_resolve(self) -> None:
+        generated_e2e_roots = (E2E / "artifacts", E2E / "workspaces")
         for markdown in ROOT.rglob("*.md"):
+            if any(markdown.is_relative_to(path) for path in generated_e2e_roots):
+                continue
             text = markdown.read_text(encoding="utf-8")
             for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
                 if target.startswith(("http://", "https://", "#", "mailto:")):

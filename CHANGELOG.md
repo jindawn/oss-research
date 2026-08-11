@@ -9,6 +9,14 @@
 - CI runs unit tests (`test_normalize_repo_url.py`, `test_collect_local_metrics.py`), skill contract tests (`test_skill_contract.py`), and Agent Skills validation (`agentskills validate .` via `skills-ref`).
 - No runtime dependencies added; only `pytest`, `pyyaml`, and `skills-ref` are installed in CI.
 
+### Architecture
+
+- Completed `TODO-210` with an [English](docs/metadata-adapter-decision.md) and [Simplified Chinese](docs/metadata-adapter-decision.zh-CN.md) design decision.
+- Decision: defer GitHub, GitLab, and Gitee Metadata Adapter implementation for v0.1.0. Public APIs expose useful structured fields and produced smaller responses in the GitLab/Gitee probes, but response bytes are not real-client token evidence and no controlled A/B run proves a reliability, accuracy, or context-efficiency gain.
+- Any future implementation must remain optional, preserve no-token and rate-limit fallbacks, add no mandatory dependency, and first pass the documented real-client benchmark gates.
+- Added a contract regression test that prevents an Adapter helper from being introduced while the decision remains deferred.
+- Verification: 29/29 automated tests passed; no core Skill behavior, runtime dependency, or Adapter code was added.
+
 ### Skill Quality
 
 - Completed `TODO-110`: added explicit security advisory research methodology to `references/evidence-policy.md`.

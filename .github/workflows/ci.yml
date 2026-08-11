@@ -52,4 +52,4 @@ jobs:
         run: pip install skills-ref
 
       - name: Validate skill
-        run: agentskills validate .
+        run: agentskills validate "${{ github.workspace }}"

@@ -129,6 +129,13 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("至少覆盖 GitHub 和 Gitee", decision_zh)
         self.assertFalse(list((ROOT / "scripts").glob("*adapter*")))
 
+    def test_ci_validates_the_named_skill_directory(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('agentskills validate "${{ github.workspace }}"', workflow)
+        self.assertNotIn("agentskills validate .", workflow)
+
     def test_relative_markdown_links_resolve(self) -> None:
         generated_e2e_roots = (E2E / "artifacts", E2E / "workspaces")
         for markdown in ROOT.rglob("*.md"):

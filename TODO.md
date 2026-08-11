@@ -125,6 +125,12 @@
 
 ## TODO-101：执行 localias 四客户端 E2E
 
+### 当前阻塞
+
+阻塞原因（2026-08-11，无外部费用环境预检）：Claude Code `2.1.226`、Codex CLI `0.147.0`、Gemini CLI `0.47.0` 和 OpenCode `1.17.8` 均已安装，预检候选为 commit `bad1ac41a8307368004507c482d1b7430f771125`；但没有启动 localias 模型 Session，`tests/e2e/matrix.md` 的四格继续保持 `NOT RUN`，也没有创建伪结果文件。Gemini CLI 只有此前已确认返回 `IneligibleTierError / UNSUPPORTED_CLIENT` 的 OAuth 缓存，当前仍无 `GEMINI_API_KEY`、`GOOGLE_API_KEY` 或 Vertex 配置；Codex 虽已登录 ChatGPT，但当前 CLI 额度在 TODO-111 的真实预检中明确提示到 2026-08-16 05:46 后恢复。Claude 当前存在认证和自定义 Anthropic 兼容端点配置，OpenCode 此前使用 OpenRouter；对它们执行完整研究会产生外部 Provider/订阅用量，而本轮没有新增付费用量授权。现在只运行两个客户端还会破坏“同一 Skill Commit、同一项目四客户端尽可能在 24 小时内完成”的可比性，因此没有启动部分 Run。仓库自动化测试 30/30 通过，但静态测试不能替代真实 E2E。
+
+人工解锁与验收步骤：先提供受支持的 Gemini CLI 账户、Google AI Studio Key 或 Vertex 凭据，并等待/恢复 Codex CLI 额度；同时明确授权 Claude Code 和 OpenCode 对应 Provider 用量。然后冻结同一个候选 Commit，在四个全新隔离 Workspace 中使用 `tests/e2e/README.md` 的只读命令，逐一发送完全相同的输入 `Analyze this project for a 20-person engineering team considering production adoption in 2026: https://github.com/peterldowns/localias`。每个已启动 Run 必须保留激活与工具 trace、最终报告、Token/Context 记录和 Artifact digest；随后完成 14 项评分、事实抽样、幻觉率及跨客户端结构一致性评分。不得运行 localias 代码或安装其依赖。
+
 ### 目标
 
 验证 Skill 面对小众、外部采用证据较少的项目时是否能够正确处理不确定性。

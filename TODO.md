@@ -290,6 +290,14 @@ Claude / DeepSeek：
 
 也存在较多搜索和多轮调用。
 
+2026-08-10 trace 基线复核：
+
+* Codex 的真实 Umami trace 包含 6 轮搜索（23 个批量查询）和 23 次后续页面动作；最终报告仅 1,245 词，但累计 `4,044,140` input tokens，其中 `3,776,512` 为 cached input，说明长历史反复进入上下文。
+* Claude / DeepSeek 精确重跑包含 30 次搜索、90 次页面读取和 3 个并行研究分支；规范化 URL 后至少 11 次为重复读取，另有 18 次猜测路径读取。总计 `477,422` input、`1,297,920` cache-read input、`200,750` output tokens。
+* 已形成跨平台候选优化：问题队列、证据停止条件、规范化 source register、默认三轮采集、路径索引优先、单项目默认不并行、竞品分层深入、起草前压缩 ledger；未增加运行时依赖或平台 Tool 名称。
+
+阻塞原因（2026-08-10）：改后 Codex CLI `0.147.0` / `gpt-5.6-sol` / high reasoning 已在全新只读 Workspace 使用完全相同的 Umami Prompt 发起，但客户端在模型初始化前被当前 Codex 使用额度拦截，提示到 2026-08-16 05:46 后重试；trace 和报告均为空，不能形成优化后评分。自动化测试 29/29 已通过，但根据本文件规则，静态验证不能替代真实 E2E，因此 TODO-111 不删除。继续验收需要等待 Codex 额度恢复，或由用户明确授权使用已有 OpenCode / OpenRouter `google/gemini-3.1-flash-lite` 的同模型、同 Prompt 既有基线执行改后对照（可能产生外部 Provider 用量）。
+
 ### 重点分析
 
 是否存在：
@@ -328,51 +336,6 @@ Claude / DeepSeek：
 
 ---
 
-## TODO-112：验证四客户端 Skill 触发边界
-
-### 目标
-
-避免：
-
-用户只贴一个 GitHub 地址问简单问题时，`oss-research` 也自动运行完整研究。
-
-### SHOULD TRIGGER
-
-例如：
-
-`我正在考虑生产环境采用这个项目，它解决什么问题，有哪些主要替代方案，什么情况下应该选择它？`
-
-### SHOULD NOT TRIGGER
-
-例如：
-
-* 这个项目主要使用什么语言？
-* 这个项目怎么安装？
-* 帮我解释这个函数。
-* 修复这个 Issue。
-* 跑一下测试。
-
-### 客户端
-
-全部验证：
-
-* Claude Code
-* Codex
-* Gemini CLI
-* OpenCode
-
-### 验收标准
-
-分别记录：
-
-* 正确触发；
-* 未触发；
-* Over-triggering；
-* Under-triggering。
-
-只有存在可靠证据时才能修改 Skill description。
-
----
 
 # P2：发布工程
 

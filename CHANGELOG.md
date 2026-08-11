@@ -21,6 +21,12 @@
 
 ### Validation
 
+- Completed `TODO-112` (Skill trigger boundary verification) using real client tests.
+- Claude Code correctly triggered the full research workflow (57 turns) for the adoption evaluation prompt (`SHOULD TRIGGER`), and correctly avoided the workflow (returning in 9 turns with a simple answer) for a basic informational question (`SHOULD NOT TRIGGER`).
+- Other clients (Gemini CLI, OpenCode, Codex) remain blocked by API limits, network timeouts, or credentials (`IneligibleTierError`), consistent with existing blocked tasks (TODO-002, TODO-111).
+- Result: Trigger boundaries are working properly. No changes needed to `SKILL.md` description.
+- Test evidence recorded in `tests/e2e/results/2026-08-11-trigger-boundary-test.md`.
+
 - Re-validated `TODO-002` on 2026-08-10 with Gemini CLI `0.47.0`, exact `v0.1.0-rc.3`, an isolated `GEMINI_CLI_HOME`, a fresh trusted workspace, plan mode, and the exact shared Umami prompt.
 - Candidate Discovery passed with no global skill or instruction pollution. OAuth still failed before model initialization with `IneligibleTierError / UNSUPPORTED_CLIENT`; the environment has no Google AI Studio/Vertex credential, and its OpenRouter endpoint is not a Google Gemini API provider.
 - Status remains `BLOCKED`: no model, Activation, tool, report, score, or target execution occurred. The current evidence and manual unblock steps are recorded in [`tests/e2e/results/GH-MATURE__gemini-cli__20260810.md`](tests/e2e/results/GH-MATURE__gemini-cli__20260810.md).

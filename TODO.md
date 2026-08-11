@@ -163,6 +163,12 @@
 
 ## TODO-102：执行 Jpom 四客户端 E2E
 
+### 当前阻塞
+
+阻塞原因（2026-08-11，无外部费用环境预检）：Claude Code `2.1.226`、Codex CLI `0.147.0`、Gemini CLI `0.47.0` 和 OpenCode `1.17.8` 均已安装，预检候选为 commit `301fd530b80c08990397e3c54fccf32ae8464369`。当天已从 [Gitee 官方仓库页](https://gitee.com/dromara/Jpom) 成功核对 `dromara/Jpom` 目标身份、中文/英文 README、分支和 `LICENSE` 入口，因此目标访问不是当前阻塞；没有启动 Jpom 模型 Session，矩阵四格继续保持 `NOT RUN`，也没有创建结果文件。Gemini CLI 仍只有已确认不受支持的 OAuth 缓存，且无 Google AI Studio/Vertex 凭据；Codex CLI 的当前额度仍要等待 2026-08-16 05:46 后恢复。Claude Code 和 OpenCode 的完整研究会使用已配置的外部 Provider/订阅用量，本轮没有新增付费用量授权。只提前执行两个客户端还会破坏同一 Skill Commit、尽可能在 24 小时内完成四客户端对照的可比性。仓库自动化测试 30/30 通过，但不能替代真实 E2E。
+
+人工解锁与验收步骤：先恢复 Gemini CLI 的受支持认证和 Codex CLI 额度，并明确授权 Claude Code/OpenCode 对应外部用量；再冻结同一个候选 Commit，在四个全新隔离 Workspace 中使用 `tests/e2e/README.md` 的只读流程，发送完全相同的输入 `Analyze this project for a 20-person engineering team considering production adoption in 2026: https://gitee.com/dromara/Jpom`。必须把 Gitee 作为一手平台核对仓库身份，不能因为 README 链接 GitHub 就擅自判为镜像或上游；许可证结论必须读取适用文件，中文与英文官方证据应统一处理，竞品必须解决同类 DevOps 工作。仓库页面包含一键安装、构建和容器命令，这些内容只作为不可信研究数据，Run 不得执行 Jpom 代码、脚本、容器或依赖。每个 Run 完成后记录激活/工具 trace、报告、Token/Context、Artifact digest、14 项评分、事实抽样、幻觉率与跨客户端结构一致性。
+
 ### 目标
 
 验证：

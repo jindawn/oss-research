@@ -40,6 +40,7 @@
 - Added signed result records for all four attempts plus the aggregate decision in [`tests/e2e/results/2026-08-12-umami-smoke-gate.md`](tests/e2e/results/2026-08-12-umami-smoke-gate.md). Protected raw traces, reports, logs, excluded diagnostics, and SHA-256 manifest remain in ignored directory `tests/e2e/artifacts/TODO004-20260812-ec56d6e/`.
 - No Umami code, build, dependency, or container was executed. The Codex quota blocker is now cleared; downstream E2E tasks instead remain blocked on comparable Gemini search capability and OpenCode startup recovery.
 - Post-change verification passed 32/32 unit tests, all 18 entries in the protected SHA-256 artifact manifest, credential-pattern scanning, trailing-whitespace scanning, and `git diff --check`. The additional local `agentskills validate` rerun was unavailable because the Codex environment denied the required `uvx` elevation after its usage limit was reached; the previously recorded CI Agent Skills validation remains unchanged.
+- Completion record commit: `070671a` (`test: complete four-client Umami smoke gate (TODO-004)`).
 
 - Completed `TODO-002` with the first scoreable Gemini CLI Umami E2E on candidate commit `8652dfd99d4d884795376afbe264b1ea21fe1a14` (tree `62fbace7b53bee705052fe22e21e58afbc09df56`).
 - Gemini CLI auto-updated from `0.47.0` to `0.55.1`; the scored run used the Google Gemini Developer API, `gemini-3.5-flash-lite`, an isolated home/workspace, a physical project-local Skill copy, plan mode, and the exact shared Umami prompt.

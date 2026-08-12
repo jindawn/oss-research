@@ -45,6 +45,8 @@ The Gemini CLI Umami attempts reached the real client but were blocked before th
 
 Gemini CLI `0.47.0` was re-run on 2026-08-10 with an isolated `GEMINI_CLI_HOME`, fresh workspace, and exact `v0.1.0-rc.3` candidate. Discovery resolved only the project candidate, but both the model preflight and exact prompt failed before model initialization with `IneligibleTierError / UNSUPPORTED_CLIENT`. No compatible Google AI Studio or Vertex credential is configured; the existing OpenRouter endpoint uses a different API protocol. The run remains `BLOCKED`. See [`results/GH-MATURE__gemini-cli__20260810.md`](results/GH-MATURE__gemini-cli__20260810.md).
 
+A standalone current-candidate rerun completed `TODO-002` on 2026-08-12 with commit `8652dfd99d4d884795376afbe264b1ea21fe1a14`, Gemini CLI `0.55.1`, the Google Gemini Developer API, and `gemini-3.5-flash-lite`. It produced the first scoreable Gemini CLI report but failed at 22/56 with a 30.4% audited hallucination rate and false current pricing. Because this run used a different Skill commit and client/model configuration, it is recorded separately and does not replace the fixed `v0.1.0-rc.3` matrix cell above. See [`results/GH-MATURE__gemini-cli__20260812.md`](results/GH-MATURE__gemini-cli__20260812.md).
+
 OpenCode `1.17.8` used `openrouter/google/gemini-3.1-flash-lite` in an isolated fresh workspace. Discovery and implicit Activation passed, but the scoreable report failed at 26/56 with an audited hallucination rate of 11.1%; the client fetched only the GitHub landing page and did not follow the required evidence framework. No target code or dependency was executed. See [`results/GH-MATURE__opencode__20260809.md`](results/GH-MATURE__opencode__20260809.md).
 
 ## Aggregate consistency ledger

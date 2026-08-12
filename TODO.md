@@ -229,6 +229,8 @@ Claude / DeepSeek：
 
 进展（2026-08-12）：TODO-004 已证明 Codex CLI 额度恢复，当前候选的 Umami Run 以 50/56、4.2% 幻觉率通过；Claude Code 也以 47/56、4.5% 通过。Token 仍高：Codex 记录 280,503 input / 223,232 cached input，Claude 的 per-model 聚合为 119,035 input / 243,456 cache-read / 46,960 output。该证据解除“无法运行”的阻塞，但还不是同模型的优化前/后对比，所以 TODO-111 继续保留。下一步应在不修改 Prompt/Provider/模型的前提下，从其中一个本次通过的 Run 建立可重复基线，再执行一次流程优化和精确复跑。
 
+失败复验（2026-08-12）：已按上述要求固定 Codex CLI `0.147.0` / ChatGPT Provider / `gpt-5.6-sol` / high reasoning，在两个全新只读 Workspace 使用完全相同 Umami Prompt 做受控前后对比。基线为 47/56、幻觉率 4.3%、2,114,587 input / 1,935,616 cached input、20 次 Web 动作和 1,864 词；候选通过渐进引用加载把本地资源读取从 10 降到 7，报告质量升至 49/56、幻觉率降至 0%，但模型把节省的上下文用于 29 次 Web 动作，最终达到 3,636,302 input（+72.0%）和 3,408,640 cached input（+76.1%）。因此该候选未满足“降低成本”验收，Skill 与临时测试已完整回退，TODO-111 不删除。完整证据见 [`tests/e2e/results/GH-MATURE__codex__20260812-todo111.md`](tests/e2e/results/GH-MATURE__codex__20260812-todo111.md)。下一轮不能只依赖软预算文字；应选择一个更窄、可独立测量且不会诱发额外研究的变量，并继续使用相同客户端、模型、Prompt 和评分方法。
+
 ### 重点分析
 
 是否存在：

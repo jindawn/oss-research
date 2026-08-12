@@ -33,6 +33,14 @@
 
 ### Validation
 
+- Completed `TODO-004` by running the exact Umami prompt across all four clients on one frozen candidate: commit `ec56d6ef8d31695fd2a3e228afa4412e50ecef75`, tree `81abe3b444d7027a97870d6b34e163abdf0990f2`.
+- Gate decision: `ENVIRONMENT ISSUE`. Claude Code `2.1.226` / DeepSeek passed at 47/56 with a 4.5% audited hallucination rate; Codex CLI `0.147.0` passed at 50/56 with a 4.2% rate; Gemini CLI `0.55.1` / `gemini-3.5-flash-lite` failed at 17/56 with a 43.5% rate; OpenCode `1.17.8` was blocked after Session creation and before Skill/model events.
+- The same-candidate Claude and Codex runs loaded the required evidence/safety policies and correctly found the current unpatched High Umami advisory. Gemini skipped those policies, made no successful source fetch, repeated stale database/product claims, omitted the advisory, and returned an incomplete Plan report. OpenCode reproduced its pre-model startup block with default, pure, and fresh-XDG state.
+- The evidence does not support a shared Skill defect: two independent clients passed, while the two failures are attributable to Gemini Search Grounding/native-activation limitations and OpenCode startup state. No Skill behavior was changed.
+- Added signed result records for all four attempts plus the aggregate decision in [`tests/e2e/results/2026-08-12-umami-smoke-gate.md`](tests/e2e/results/2026-08-12-umami-smoke-gate.md). Protected raw traces, reports, logs, excluded diagnostics, and SHA-256 manifest remain in ignored directory `tests/e2e/artifacts/TODO004-20260812-ec56d6e/`.
+- No Umami code, build, dependency, or container was executed. The Codex quota blocker is now cleared; downstream E2E tasks instead remain blocked on comparable Gemini search capability and OpenCode startup recovery.
+- Post-change verification passed 32/32 unit tests, all 18 entries in the protected SHA-256 artifact manifest, credential-pattern scanning, trailing-whitespace scanning, and `git diff --check`. The additional local `agentskills validate` rerun was unavailable because the Codex environment denied the required `uvx` elevation after its usage limit was reached; the previously recorded CI Agent Skills validation remains unchanged.
+
 - Completed `TODO-002` with the first scoreable Gemini CLI Umami E2E on candidate commit `8652dfd99d4d884795376afbe264b1ea21fe1a14` (tree `62fbace7b53bee705052fe22e21e58afbc09df56`).
 - Gemini CLI auto-updated from `0.47.0` to `0.55.1`; the scored run used the Google Gemini Developer API, `gemini-3.5-flash-lite`, an isolated home/workspace, a physical project-local Skill copy, plan mode, and the exact shared Umami prompt.
 - Discovery and activation-equivalent Skill loading passed: the client did not expose its advertised native `activate_skill` tool, so the model read `SKILL.md` before substantive research. The final report was produced without cloning, installing, or executing Umami.

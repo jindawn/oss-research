@@ -33,6 +33,8 @@
 
 ### Validation
 
+- Recorded a controlled same-client/model `TODO-111` experiment using Codex CLI `0.147.0`, `gpt-5.6-sol`, high reasoning, two fresh read-only workspaces, and the exact Umami prompt. Progressive reference routing reduced local resource reads from 10 to 7 and improved the audited report from 47/56 (4.3% hallucination) to 49/56 (0%), but Web actions rose from 20 to 29 and input tokens rose from 2,114,587 to 3,636,302 (+72.0%). The candidate failed the cost gate and was fully reverted; [`TODO-111`](tests/e2e/results/GH-MATURE__codex__20260812-todo111.md) remains open.
+
 - Completed `TODO-004` by running the exact Umami prompt across all four clients on one frozen candidate: commit `ec56d6ef8d31695fd2a3e228afa4412e50ecef75`, tree `81abe3b444d7027a97870d6b34e163abdf0990f2`.
 - Gate decision: `ENVIRONMENT ISSUE`. Claude Code `2.1.226` / DeepSeek passed at 47/56 with a 4.5% audited hallucination rate; Codex CLI `0.147.0` passed at 50/56 with a 4.2% rate; Gemini CLI `0.55.1` / `gemini-3.5-flash-lite` failed at 17/56 with a 43.5% rate; OpenCode `1.17.8` was blocked after Session creation and before Skill/model events.
 - The same-candidate Claude and Codex runs loaded the required evidence/safety policies and correctly found the current unpatched High Umami advisory. Gemini skipped those policies, made no successful source fetch, repeated stale database/product claims, omitted the advisory, and returned an incomplete Plan report. OpenCode reproduced its pre-model startup block with default, pure, and fresh-XDG state.

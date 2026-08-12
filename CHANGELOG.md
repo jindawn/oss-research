@@ -41,6 +41,7 @@
 - Full scored evidence is recorded in [`tests/e2e/results/GH-MATURE__gemini-cli__20260812.md`](tests/e2e/results/GH-MATURE__gemini-cli__20260812.md). Protected raw trace, report, settings, inventory, and SHA-256 manifest remain under the ignored local artifact directory `tests/e2e/artifacts/HEAD-20260812-gemini-umami/`.
 - This current-candidate run is recorded separately from the fixed `v0.1.0-rc.3` matrix and does not replace its historical Gemini `BLOCKED` cell. No Skill behavior or runtime dependency changed.
 - Post-change verification: 32/32 automated tests passed, `skills-ref` returned `Valid skill`, every formal-run artifact matched its SHA-256 manifest, and the committed result plus ignored artifact bundle passed a Google API-key pattern scan.
+- Completion record commit: `3b0b911` (`test: complete Gemini CLI Umami E2E`).
 
 - Completed `TODO-211` with an [English](tests/e2e/extended-benchmarks.md) and [Simplified Chinese](tests/e2e/extended-benchmarks.zh-CN.md) optional benchmark extension.
 - Added DuckDB, AutoGen, OpenTelemetry Collector Contrib, Terraform, Trivy, and Grafana. Each target isolates a different failure mode: comparison-category mismatch, fast lifecycle/stale memory, repository/distribution collapse, historical-license leakage, security-tool overclaim, or open-core boundary collapse.

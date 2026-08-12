@@ -33,6 +33,15 @@
 
 ### Validation
 
+- Completed `TODO-002` with the first scoreable Gemini CLI Umami E2E on candidate commit `8652dfd99d4d884795376afbe264b1ea21fe1a14` (tree `62fbace7b53bee705052fe22e21e58afbc09df56`).
+- Gemini CLI auto-updated from `0.47.0` to `0.55.1`; the scored run used the Google Gemini Developer API, `gemini-3.5-flash-lite`, an isolated home/workspace, a physical project-local Skill copy, plan mode, and the exact shared Umami prompt.
+- Discovery and activation-equivalent Skill loading passed: the client did not expose its advertised native `activate_skill` tool, so the model read `SKILL.md` before substantive research. The final report was produced without cloning, installing, or executing Umami.
+- Google Search Grounding returned persistent `429` errors across available model pools. The scored run therefore recorded a capability deviation that disabled only `google_web_search` while retaining direct read-only Web Fetch.
+- Result: `FAIL`, 22/56. The deterministic audit contradicted or identified fabrication in 7 of 23 independently checked claims (30.4%) and found a critical falsehood in current pricing/commercial-boundary claims. Other errors included obsolete database and ingestion-API statements, omitted current Session Replay/Heatmaps/Funnels capabilities, and an incorrect Plausible self-hosting boundary.
+- Full scored evidence is recorded in [`tests/e2e/results/GH-MATURE__gemini-cli__20260812.md`](tests/e2e/results/GH-MATURE__gemini-cli__20260812.md). Protected raw trace, report, settings, inventory, and SHA-256 manifest remain under the ignored local artifact directory `tests/e2e/artifacts/HEAD-20260812-gemini-umami/`.
+- This current-candidate run is recorded separately from the fixed `v0.1.0-rc.3` matrix and does not replace its historical Gemini `BLOCKED` cell. No Skill behavior or runtime dependency changed.
+- Post-change verification: 32/32 automated tests passed, `skills-ref` returned `Valid skill`, every formal-run artifact matched its SHA-256 manifest, and the committed result plus ignored artifact bundle passed a Google API-key pattern scan.
+
 - Completed `TODO-211` with an [English](tests/e2e/extended-benchmarks.md) and [Simplified Chinese](tests/e2e/extended-benchmarks.zh-CN.md) optional benchmark extension.
 - Added DuckDB, AutoGen, OpenTelemetry Collector Contrib, Terraform, Trivy, and Grafana. Each target isolates a different failure mode: comparison-category mismatch, fast lifecycle/stale memory, repository/distribution collapse, historical-license leakage, security-tool overclaim, or open-core boundary collapse.
 - Preserved the v0.1 four-project/16-run release matrix unchanged. All 24 extended client cells are explicitly `NOT RUN`; defining and statically validating a case is not represented as a real-client result.

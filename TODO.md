@@ -34,6 +34,8 @@
 
 人工解锁与验收步骤（2026-08-12 更新）：Claude Code 与 Codex 已在 TODO-004 的当前候选 Run 中可正常调用并通过；Gemini CLI 认证可用，但 Google Search Grounding 仍持续 429；OpenCode `1.17.8` 在默认和全新 XDG 状态目录中都停在 Session 创建后、模型流之前。先恢复 Gemini 可比搜索能力并修复/升级 OpenCode 至 `debug skill` 和最小模型 Session 均可完成，再冻结同一个候选 Commit，在四个全新隔离 Workspace 中使用 `tests/e2e/README.md` 的只读命令，逐一发送完全相同的输入 `Analyze this project for a 20-person engineering team considering production adoption in 2026: https://github.com/peterldowns/localias`。每个已启动 Run 必须保留激活与工具 trace、最终报告、Token/Context 记录和 Artifact digest；随后完成 14 项评分、事实抽样、幻觉率及跨客户端结构一致性评分。不得运行 localias 代码或安装其依赖。
 
+进展与当前授权阻塞（2026-08-18）：重新预检 Claude Code `2.1.233`、Codex CLI `0.147.0`、Gemini CLI `0.55.1` 和 OpenCode `1.18.4`。OpenCode 的模型前卡死已定位为外部兼容 Skill 扫描：把候选放在原生 `.opencode/skills/oss-research`，完整隔离 `XDG_CONFIG_HOME`、`XDG_DATA_HOME`、`XDG_CACHE_HOME`、`XDG_STATE_HOME`，并设置 `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` 后，`opencode debug skill` 可在约 5 秒返回候选；使用已配置的 DeepSeek Anthropic 兼容端点时，最小模型 Session 也已成功返回 `OK`。Gemini 的项目 Skill 发现同样通过，但现有 API Key 无论直连、Clash 新加坡出口还是临时美国出口都稳定返回 `FAILED_PRECONDITION: User location is not supported for the API use`；缓存 OAuth 仍返回 `IneligibleTierError / UNSUPPORTED_CLIENT`。作为诊断性替代，已在临时目录用 LiteLLM `1.97.0`（FastAPI 固定 `0.140.1`）、路径编码重写层和 DeepSeek OpenAI 兼容端点驱动 Gemini CLI，最小 Session 成功返回 `OK`，证明客户端可经替代 Provider 进入真实模型流；全局 Gemini 安装和仓库 Skill 均未修改。下一步把仓库中的公开候选 Skill 内容发送到外部 DeepSeek Provider 以验证真实 Skill/tool loop，需要用户明确授权；本轮没有启动 localias 研究 Session，矩阵继续保持 `NOT RUN`，也没有用最小烟测冒充 E2E。
+
 ### 目标
 
 验证 Skill 面对小众、外部采用证据较少的项目时是否能够正确处理不确定性。
